@@ -1,3 +1,5 @@
+import UnderConstruction from "../components/UnderConstruction";
+
 export default function Projects() {
-	return <h1 className="text-4xl font-bold">Projects</h1>;
+	return <UnderConstruction page="Projects" message="Still hauling the timeline up the mountain." />;
 }

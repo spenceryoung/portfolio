@@ -12,7 +12,7 @@ export default function NotFound() {
 
 	return (
 		<div className="text-center">
-			<div className="relative h-[300px] overflow-hidden rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-950 to-zinc-900 sm:h-[420px]">
+			<div className="relative h-[300px] overflow-hidden rounded-2xl bg-gradient-to-b from-zinc-950 to-zinc-900 sm:h-[420px]">
 				{/* Stars */}
 				{stars.map((star) => (
 					<span
@@ -21,9 +21,6 @@ export default function NotFound() {
 						style={{ top: `${star.top}%`, left: `${star.left}%`, width: star.size, height: star.size }}
 					/>
 				))}
-
-				{/* Moon */}
-				<div className="absolute right-8 top-8 h-12 w-12 rounded-full bg-zinc-200 shadow-[0_0_60px_15px_rgba(228,228,231,0.25)] sm:right-24 sm:top-12 sm:h-20 sm:w-20" />
 
 				{/* Giant 404 */}
 				<div className="absolute inset-0 flex items-center justify-center pb-10 sm:pb-0">

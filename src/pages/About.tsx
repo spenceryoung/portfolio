@@ -1,3 +1,5 @@
+import UnderConstruction from "../components/UnderConstruction";
+
 export default function About() {
-	return <h1 className="text-4xl font-bold">About</h1>;
+	return <UnderConstruction page="About" message="Still hauling the timeline up the mountain." />;
 }

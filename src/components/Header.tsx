@@ -45,7 +45,7 @@ export default function Header() {
 	return (
 		<>
 			<header className="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-900/80 backdrop-blur">
-				<div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+				<div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
 					<Link to="/" onClick={closeMenu} className="font-mono text-lg font-bold">
 						<span className="text-sky-400">&lt;</span>
 						Spencer Young

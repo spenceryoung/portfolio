@@ -1,3 +1,5 @@
+import UnderConstruction from "../components/UnderConstruction";
+
 export default function Experience() {
-	return <h1 className="text-4xl font-bold">Experience</h1>;
+	return <UnderConstruction page="Experience" message="Still hauling the timeline up the mountain." />;
 }

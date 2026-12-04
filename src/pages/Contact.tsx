@@ -1,3 +1,5 @@
+import UnderConstruction from "../components/UnderConstruction";
+
 export default function Contact() {
-	return <h1 className="text-4xl font-bold">Contact</h1>;
+	return <UnderConstruction page="Contact" message="Still hauling the timeline up the mountain." />;
 }
