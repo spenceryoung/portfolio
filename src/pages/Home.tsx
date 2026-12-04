@@ -1,5 +1,3 @@
-import { Link } from "react-router";
-
 // Static scene data: created once, outside the component.
 const stars = Array.from({ length: 70 }, (_, i) => ({
 	id: i,

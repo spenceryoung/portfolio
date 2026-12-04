@@ -1,5 +1,8 @@
 {
-    "files.associations": {
-        "*.css": "tailwindcss"
-    }
+	"editor.insertSpaces": true,
+	"editor.detectIndentation": false,
+	"editor.tabSize": 2,
+	"files.associations": {
+		"*.css": "tailwindcss"
+	}
 }
