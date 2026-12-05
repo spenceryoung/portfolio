@@ -26,7 +26,7 @@ export const roles: Role[] = [
       "Managed branching and releases for 40+ applications, building a CI/CD pipeline for each in Azure DevOps and reducing accidental code releases to near zero, while diagnosing, fixing, and releasing daily hotfixes across the full code base.",
     ],
     tech: ["C#", ".NET MVC", ".NET Web API", ".NET 10", "Razor", "JavaScript", "SQL Server", "T-SQL", "Azure", "Azure APIM", "Azure DevOps", "PayPal API"],
-    projectSlugs: ["event-administration", "attendee-medical-information"],
+    projectSlugs: ["event-administration", "attendee-medical-information", "change-management", "safety-management", "feature-flags"],
   },
   {
     title: "Web Developer",

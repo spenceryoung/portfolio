@@ -69,7 +69,7 @@ export default function ProjectDetail() {
             <p>{caseStudy.role}</p>
           </Section>
 
-          <Section title="What we built">
+          <Section title="What was built">
             <div className="grid gap-4 sm:grid-cols-2">
               {caseStudy.built.map((item) => (
                 <div key={item.title} className="rounded-xl bg-zinc-950 p-5">

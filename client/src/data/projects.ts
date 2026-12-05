@@ -1,15 +1,44 @@
 import type { Project } from "../types/project";
 
 export const projects: Project[] = [
-	{
-		slug: "portfolio-site",
-		title: "This Portfolio",
-		summary: "A React and TypeScript site with client-side routing, and automated deployments through GitHub Actions.",
-    role: "Sole Developer",
-		tech: ["React", "TypeScript", "Tailwind CSS", "Vite", "GitHub Actions"],
-		liveUrl: "https://spenceryoung.github.io/portfolio/",
-		repoUrl: "https://github.com/spenceryoung/portfolio",
-	},
+  {
+    slug: "feature-flags",
+    title: "Feature Flag Module",
+    summary: "A feature flag system I built solo and used across all of our applications for five years, letting code move through environments without bottlenecks and letting flawed features be switched off immediately.",
+    role: "Solo project: design and build",
+    tech: ["C#", "ASP.NET MVC", "NuGet", "SQL Server"],
+    confidential: true,
+    caseStudy: {
+      problem: "New features were hidden by commenting out code or adding a web.config key. Unfinished features held up code moving through environments, and turning a feature off meant changing code or config and releasing again, even when a flawed feature needed to be shut off right away.",
+      role: "I designed and built the module on my own, from the management interface to the NuGet package developers used in their applications.",
+      built: [
+        { title: "Flag management interface", description: "An ASP.NET MVC interface for creating feature flags, each with an active switch to turn its feature on or off." },
+        { title: "Scheduled activation", description: "Optional start and end dates let a feature turn on or off automatically at a set time, with no one needing to flip the switch." },
+        { title: "NuGet package", description: "Developers installed a NuGet package and wrapped new feature code in an if statement. Each flag had a GUID, which was passed to a method that fetched the flag and returned true or false." },
+        { title: "SQL support", description: "In certain cases, flags could also be checked from SQL, so features that lived in the database could be controlled the same way." },
+      ],
+      result: "The module was used in all of our applications for five years. Code moved through environments without waiting on unfinished features, and when a flawed feature reached production, it could be shut off immediately with no code change or new release.",
+    },
+  },
+  {
+    slug: "change-management",
+    title: "Change Management System",
+    summary: "A change request and approval system I built solo as release manager, integrated with Azure DevOps and adopted across the IT department, giving every change a documented approval trail and rollback plan.",
+    role: "Solo project: design and build",
+    tech: ["C#", "ASP.NET Core Razor Pages", "SQL Server", "Azure DevOps API"],
+    confidential: true,
+    caseStudy: {
+      problem: "Changes were tracked with a simple form of a few text boxes. There was no approval process, no connection to the work being released, and when a new problem showed up in a system, there was little record of what had changed or how to undo it.",
+      role: "As release manager, I designed and built the system on my own to track the releases I was managing. It grew from my own tool into one the whole IT department relied on.",
+      built: [
+        { title: "Change requests", description: "The person making a change, whether in applications, database administration, infrastructure, or security, submitted a change request describing it, including a rollback plan." },
+        { title: "Approval workflow", description: "Users with approval permissions could approve or deny a request, or send it back to the requester with comments for revision." },
+        { title: "Azure DevOps integration", description: "Integrated with the Azure DevOps API to pull in work items tagged UAT Pass, so a change request could only include work that had already passed user acceptance testing." },
+        { title: "Email notifications", description: "Queued emails through the organization's email server to notify the right people as requests were submitted, approved, denied, or sent back." },
+      ],
+      result: "Change requests from every IT team moved into one system with a clear approval trail, and releases were tied directly to work that had passed UAT. When a new problem came up in a system, there was a documented record of recent changes, each with its own rollback plan.",
+    },
+  },
   {
     slug: "event-administration",
     title: "Event Registration & Payments",
@@ -29,7 +58,26 @@ export const projects: Project[] = [
       result: "The platform supported about 10,000 events over two years and roughly 60,000 payment records. Event admins could manage sub-events, sessions, add-ons, refunds, and waived fees inside the app instead of in separate Excel spreadsheets.",
     },
   },
-	{
+  {
+    slug: "safety-management",
+    title: "Safety Management System",
+    summary: "An incident management system that took incidents from initial report through causal analysis, hierarchical review, and mitigation planning, replacing a minimal safety app with a consistent process across the organization.",
+    role: "Developer: built incident forms and the mitigation review chain",
+    tech: ["C#", "ASP.NET MVC", "ASP.NET Web API", "SQL Server", "JavaScript", "Azure DevOps"],
+    confidential: true,
+    caseStudy: {
+      problem: "The organization's previous safety app was minimal. It couldn't take an incident through a structured review, so the process varied from place to place and leadership had little visibility into incidents or how they were being addressed.",
+      role: "I was a developer on the team that built the system. I built parts of the incident forms and the mitigation plan review chain.",
+      built: [
+        { title: "Incident records", description: "When an incident occurred, a record captured who was involved, where it happened, what property was involved, and other key details, then went to the appropriate personnel for review." },
+        { title: "Causal factor review", description: "Causal factors were entered and reviewed up a hierarchical chain, so each level of the organization signed off on the analysis." },
+        { title: "Mitigation review chain", description: "I built the review chain for mitigation plans, which routed each plan based on where the incident occurred and moved it up through the organization's structure for review." },
+        { title: "Mitigation planning", description: "Each incident ended with a mitigation plan aimed at preventing it from happening again." },
+      ],
+      result: "Incidents across the organization followed one consistent process from report to mitigation, and leadership gained visibility into incidents, their causes, and the plans to prevent them.",
+    },
+  },
+  {
     slug: "attendee-medical-information",
     title: "Attendee Medical Information System",
     summary: "Replaced paper medical forms with an app that gave event medical staff quick access to event attendees' medical histories, medications, conditions, and allergies, and created a digital record of care for when incidents raised legal questions.",
@@ -47,5 +95,14 @@ export const projects: Project[] = [
       ],
       result: "Paper forms were replaced with a secure digital system. Medical staff had attendee information at hand during health issues, and the organization had a digital trail of medical information and medications given that it could rely on if legal issues arose from an incident.",
     },
-  }
+  },
+  {
+    slug: "portfolio-site",
+    title: "This Portfolio",
+    summary: "A React and TypeScript site with client-side routing, and automated deployments through GitHub Actions.",
+    role: "Sole Developer",
+    tech: ["React", "TypeScript", "Tailwind CSS", "Vite", "GitHub Actions"],
+    liveUrl: "https://spenceryoung.github.io/portfolio/",
+    repoUrl: "https://github.com/spenceryoung/portfolio",
+  },
 ];
