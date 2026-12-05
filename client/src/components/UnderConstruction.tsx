@@ -41,8 +41,8 @@ export default function UnderConstruction({
 					))}
 
 					{/* Moon */}
-					<circle cx="250" cy="190" r="44" className="fill-zinc-200" opacity="0.15" filter="url(#uc-blur)" />
-					<circle cx="250" cy="190" r="26" className="fill-zinc-200" />
+					<circle cx="650" cy="190" r="44" className="fill-zinc-200" opacity="0.15" filter="url(#uc-blur)" />
+					<circle cx="650" cy="190" r="26" className="fill-zinc-200" />
 
 					{/* Mountains and ground */}
 					<path
@@ -62,29 +62,17 @@ export default function UnderConstruction({
 					/>
 
 					{/* Sign posts */}
-					<rect x="455" y="330" width="8" height="105" className="fill-amber-950" />
-					<rect x="537" y="330" width="8" height="105" className="fill-amber-950" />
+					<rect x="305" y="330" width="8" height="105" className="fill-amber-950" />
+					<rect x="387" y="330" width="8" height="105" className="fill-amber-950" />
 
 					{/* Sign board */}
-					<rect x="435" y="335" width="130" height="56" rx="4" className="fill-amber-900 stroke-amber-950" strokeWidth="2" />
-					<text x="500" y="360" textAnchor="middle" fontSize="15" fontWeight="700" className="fill-amber-100 font-mono">
+					<rect x="285" y="335" width="130" height="56" rx="4" className="fill-amber-900 stroke-amber-950" strokeWidth="2" />
+					<text x="350" y="360" textAnchor="middle" fontSize="15" fontWeight="700" className="fill-amber-100 font-mono">
 						TRAIL CLOSED
 					</text>
-					<text x="500" y="379" textAnchor="middle" fontSize="10" className="fill-amber-200 font-mono" opacity="0.7">
+					<text x="350" y="379" textAnchor="middle" fontSize="10" className="fill-amber-200 font-mono" opacity="0.7">
 						under construction
 					</text>
-
-					{/* Barricade */}
-					<rect x="595" y="416" width="6" height="26" className="fill-zinc-600" />
-					<rect x="689" y="416" width="6" height="26" className="fill-zinc-600" />
-					<rect x="585" y="400" width="120" height="16" rx="2" fill="url(#uc-stripes)" />
-
-					{/* Lantern on the barricade */}
-					<circle cx="692" cy="388" r="18" className="fill-amber-300 motion-safe:animate-pulse" opacity="0.35" filter="url(#uc-blur)" />
-					<path d="M686 377 Q692 368 698 377" fill="none" strokeWidth="1.5" className="stroke-zinc-500" />
-					<rect x="684" y="377" width="16" height="4" rx="1" className="fill-zinc-600" />
-					<rect x="686" y="381" width="12" height="15" rx="2" className="fill-amber-300" />
-					<rect x="684" y="396" width="16" height="4" rx="1" className="fill-zinc-600" />
 				</svg>
 			</div>
 

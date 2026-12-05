@@ -1,0 +1,56 @@
+const links = [
+	{ label: "GitHub", href: "https://github.com/spenceryoung" },
+	{ label: "LinkedIn", href: "https://www.linkedin.com/in/spencer-y-228877b2" }
+];
+
+export default function Footer() {
+	const year = new Date().getFullYear();
+
+	return (
+		<footer className="mt-24">
+			{/* Ridge line: the page "ends" at a skyline */}
+			<svg className="block h-10 w-full sm:h-14" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+				<path
+					d="M0 60 L0 40 L90 25 L180 42 L300 12 L410 38 L520 22 L640 45 L760 18 L880 40 L1000 28 L1000 60 Z"
+					className="fill-zinc-950"
+				/>
+			</svg>
+
+			<div className="bg-zinc-950">
+				<div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 py-10 sm:flex-row sm:justify-between">
+					<div className="text-center sm:text-left">
+						<p className="font-mono font-bold">
+							<span className="text-sky-400">&lt;</span>
+							Spencer Young
+							<span className="text-sky-400"> /&gt;</span>
+						</p>
+						<p className="mt-1 text-sm text-zinc-500">© {year} Spencer Young</p>
+					</div>
+
+					<nav className="flex gap-6">
+						{links.map((link) => (
+							<a
+								key={link.label}
+								href={link.href}
+								target={link.href.startsWith("http") ? "_blank" : undefined}
+								rel="noreferrer"
+								className="text-sm font-medium text-zinc-400 transition-colors hover:text-zinc-100"
+							>
+								{link.label}
+							</a>
+						))}
+					</nav>
+
+					<a
+						href="https://github.com/spenceryoung/portfolio"
+						target="_blank"
+						rel="noreferrer"
+						className="text-sm text-zinc-500 transition-colors hover:text-zinc-300"
+					>
+						Built with React, TypeScript &amp; Tailwind · <span className="underline">View source</span>
+					</a>
+				</div>
+			</div>
+		</footer>
+	);
+}
