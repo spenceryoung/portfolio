@@ -1,5 +1,86 @@
-import UnderConstruction from "../components/UnderConstruction";
+import { Link } from "react-router";
+import { roles } from "../data/experience";
+import { projects } from "../data/projects";
+
+function TrailMarker({ highlight = false }: { highlight?: boolean }) {
+  return (
+    <div className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 bg-zinc-950 ${highlight ? "border-amber-300" : "border-sky-400"}`}>
+      <svg viewBox="0 0 20 20" className={`h-4 w-4 ${highlight ? "fill-amber-300" : "fill-sky-400"}`} aria-hidden="true">
+        {highlight ? <path d="M5 2 L5 18 M5 3 L15 6 L5 9 Z" stroke="currentColor" strokeWidth="1.5" /> : <path d="M2 16 L8 6 L11 11 L13 8 L18 16 Z" />}
+      </svg>
+    </div>
+  );
+}
 
 export default function Experience() {
-	return <UnderConstruction page="Experience" message="Still hauling the timeline up the mountain." />;
+  return (
+    <div className="mx-auto max-w-3xl">
+      <header>
+        <h1 className="mt-2 text-4xl font-bold">The trail so far</h1>
+        <p className="mt-4 text-zinc-400">More than 10 years of building software, most recently as a remote engineer and team lead.</p>
+      </header>
+
+      <ol className="relative mt-12">
+        {/* The dashed trail line behind the markers */}
+        <div className="absolute bottom-0 left-[19px] top-2 border-l-2 border-dashed border-zinc-700" aria-hidden="true" />
+
+        {/* Summit: what's next */}
+        <li className="relative flex gap-6 pb-12">
+          <TrailMarker highlight />
+          <div className="pt-1.5">
+            <p className="font-mono text-sm text-amber-300">Next stop</p>
+            <p className="mt-1 text-zinc-300">A fully remote role on a new team.</p>
+          </div>
+        </li>
+
+        {roles.map((role) => (
+          <li key={`${role.organization}-${role.start}`} className="relative flex gap-6 pb-14 last:pb-0">
+            <TrailMarker />
+
+            <div className="min-w-0 flex-1">
+              <p className="font-mono text-sm text-zinc-500">
+                {role.start === role.end ? role.start : `${role.start} – ${role.end}`}
+              </p>
+              <h2 className="mt-1 text-2xl font-semibold">{role.title}</h2>
+              <p className="mt-1 flex flex-wrap items-center gap-x-2 text-zinc-400">
+                {role.organization} · {role.location}
+                {role.remote && <span className="rounded-md border border-emerald-400/40 px-2 py-0.5 text-xs font-medium text-emerald-300">Remote</span>}
+              </p>
+
+              <ul className="mt-5 space-y-3 text-zinc-300">
+                {role.highlights.map((h) => (
+                  <li key={h} className="flex gap-3">
+                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" aria-hidden="true" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {role.tech.map((t) => (
+                  <li key={t} className="rounded-full bg-zinc-800 px-3 py-1 font-mono text-xs text-zinc-300">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+
+              {role.projectSlugs && (
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+                  {role.projectSlugs.map((slug) => {
+                    const project = projects.find((p) => p.slug === slug);
+                    if (!project) return null;
+                    return (
+                      <Link key={slug} to={`/projects/${slug}`} className="text-sky-400 hover:text-sky-300">
+                        {project.title} case study →
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
 }

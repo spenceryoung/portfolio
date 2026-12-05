@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import MoonPhase from "./MoonPhase";
 
 type UnderConstructionProps = {
 	page: string;
@@ -40,9 +41,7 @@ export default function UnderConstruction({
 						<circle key={star.id} cx={star.x} cy={star.y} r={star.r} className="fill-zinc-300" />
 					))}
 
-					{/* Moon */}
-					<circle cx="650" cy="190" r="44" className="fill-zinc-200" opacity="0.15" filter="url(#uc-blur)" />
-					<circle cx="650" cy="190" r="26" className="fill-zinc-200" />
+					<MoonPhase x={650} y={190} />
 
 					{/* Mountains and ground */}
 					<path

@@ -1,3 +1,8 @@
+import MoonPhase from "./MoonPhase";
+import { getMoonPhase } from "../utils/moonPhase";
+
+const moon = getMoonPhase(new Date());
+
 // Static scene data: created once, outside the component.
 const stars = Array.from({ length: 70 }, (_, i) => ({
 	id: i,
@@ -48,9 +53,7 @@ export default function HomeIntro() {
           <circle key={star.id} cx={star.x} cy={star.y} r={star.r} className="fill-zinc-300" />
         ))}
 
-        {/* Moon */}
-        <circle cx="820" cy="330" r="50" className="fill-zinc-200" opacity="0.15" filter="url(#home-blur)" />
-        <circle cx="820" cy="330" r="30" className="fill-zinc-200" />
+        <MoonPhase x={820} y={330} />
 
         {/* Mountains */}
         <path d={backMountains} className="fill-zinc-800" />
@@ -100,7 +103,7 @@ export default function HomeIntro() {
             strokeWidth="2"
             strokeLinecap="round"
             className="stroke-zinc-200"
-            opacity={glint.opacity}
+            opacity={glint.opacity * moon.illumination}
           />
         ))}
       </svg>

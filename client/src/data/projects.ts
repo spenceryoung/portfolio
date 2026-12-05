@@ -13,24 +13,20 @@ export const projects: Project[] = [
   {
     slug: "event-administration",
     title: "Event Registration & Payments",
-    summary: "A production registration and payments system. I led the team that added sub-events, sessions, and purchasable add-ons, moving admins' work out of Excel and into the app.",
+    summary: "Led development of a registration and payments platform that supported about 10,000 events over two years for a nationwide, 60,000-member organization, moving admins' work out of Excel and into the app.",
     role: "Lead developer: led a team of 4",
-    tech: ["C#", "ASP.NET MVC", "ASP.NET Web API", "SQL Server", "JavaScript", "PayPal API", "Azure DevOps"],
+    tech: ["C#", "ASP.NET MVC", "ASP.NET Web API", "SQL Server", "T-SQL", "JavaScript", "PayPal API", "Azure DevOps"],
     confidential: true,
     caseStudy: {
-      problem: "The system handled basic event registration and payment, but anything more complex didn't fit. Events with sub-events, multiple sessions, or extra items for sale had to be managed outside the app, so event admins tracked them by hand in Excel spreadsheets.",
-      role:	"I joined after the initial release and took over as lead developer, leading a team of four developers. We used Azure DevOps for work tracking and CI/CD pipelines to build and deploy the application.",
+      problem: "The platform launched with basic event registration and payment, but a nationwide organization of 60,000 members requested more flexibility. Events with sub-events, multiple sessions, or extra items for sale didn't fit the system, so event admins tracked them by hand in Excel spreadsheets, and payment exceptions like refunds and waived fees had no proper home in the app.",
+      role: "I joined shortly after the initial release and took over as lead developer, directing a team of four developers. We used Azure DevOps for work tracking and CI/CD pipelines to build and release the application.",
       built: [
-        {
-          title: "Sub-events and sessions",
-          description: "Extended the event model so one event could contain sub-events and individual sessions, and attendees could register for the specific parts they were attending.",
-        },
-        {
-          title: "Payment add-ons",
-          description: "Admins could set up extra purchasable items, each with its own price and available quantity, and attendees could add them during registration and pay through the existing PayPal checkout.",
-        },
+        { title: "Sub-events and sessions", description: "Extended the event model so one event could contain sub-events and individual sessions, and attendees could register for the specific parts they were attending." },
+        { title: "Payment add-ons", description: "Admins could set up extra purchasable items, each with its own price and available quantity, and attendees could add them during registration." },
+        { title: "Payment processing", description: "Built payment processing on the PayPal API, covering partial and full payments for events and add-ons, refunds, and an admin tool for waiving attendee pricing. The system handled about 60,000 payment records." },
+        { title: "Registration prerequisites", description: "Implemented registration and attendance prerequisites based on members' organizational achievements and completed health profiles, writing SQL Server stored procedures against the organization's shared member database." },
       ],
-      result: "Event admins could manage sub-events, sessions, and add-ons inside the app instead of in separate Excel spreadsheets.",
+      result: "The platform supported about 10,000 events over two years and roughly 60,000 payment records. Event admins could manage sub-events, sessions, add-ons, refunds, and waived fees inside the app instead of in separate Excel spreadsheets.",
     },
   },
 	{
