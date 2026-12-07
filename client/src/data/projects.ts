@@ -10,7 +10,7 @@ export const projects: Project[] = [
     confidential: true,
     caseStudy: {
       problem: "New features were hidden by commenting out code or adding a web.config key. Unfinished features held up code moving through environments, and turning a feature off meant changing code or config and releasing again, even when a flawed feature needed to be shut off right away.",
-      role: "I designed and built the module on my own, from the management interface to the NuGet package developers used in their applications.",
+      role: "I designed and built the module from the management interface to the shared NuGet package we integrated into our applications.",
       built: [
         { title: "Flag management interface", description: "An ASP.NET MVC interface for creating feature flags, each with an active switch to turn its feature on or off." },
         { title: "Scheduled activation", description: "Optional start and end dates let a feature turn on or off automatically at a set time, with no one needing to flip the switch." },
@@ -28,8 +28,8 @@ export const projects: Project[] = [
     tech: ["C#", "ASP.NET Core Razor Pages", "SQL Server", "Azure DevOps API"],
     confidential: true,
     caseStudy: {
-      problem: "Changes were tracked with a simple form of a few text boxes. There was no approval process, no connection to the work being released, and when a new problem showed up in a system, there was little record of what had changed or how to undo it.",
-      role: "As release manager, I designed and built the system on my own to track the releases I was managing. It grew from my own tool into one the whole IT department relied on.",
+      problem: "Changes were tracked using a simple form with a few text boxes. The approval process was trivial, with no connection to the work being released, and when a new problem showed up in a system, there was little record of what had changed or how to undo it.",
+      role: "As release manager, I designed and built the system to track the releases I was managing. It grew from my own tool into one the whole IT department relied on.",
       built: [
         { title: "Change requests", description: "The person making a change, whether in applications, database administration, infrastructure, or security, submitted a change request describing it, including a rollback plan." },
         { title: "Approval workflow", description: "Users with approval permissions could approve or deny a request, or send it back to the requester with comments for revision." },
@@ -41,18 +41,18 @@ export const projects: Project[] = [
   },
   {
     slug: "event-administration",
-    title: "Event Registration & Payments",
-    summary: "Led development of a registration and payments platform that supported about 10,000 events over two years for a nationwide, 60,000-member organization, moving admins' work out of Excel and into the app.",
+    title: "Event Registration System",
+    summary: "Assumed technical leadership of a registration and payments platform post-launch, spearheading new features that supported 10,000+ events over two years for a nationwide, 60,000 member organization and moved admin workflows out of Excel into the app.",
     role: "Lead developer: led a team of 4",
     tech: ["C#", "ASP.NET MVC", "ASP.NET Web API", "SQL Server", "T-SQL", "JavaScript", "PayPal API", "Azure DevOps"],
     confidential: true,
     caseStudy: {
-      problem: "The platform launched with basic event registration and payment, but a nationwide organization of 60,000 members requested more flexibility. Events with sub-events, multiple sessions, or extra items for sale didn't fit the system, so event admins tracked them by hand in Excel spreadsheets, and payment exceptions like refunds and waived fees had no proper home in the app.",
+      problem: "The platform launched with basic event registration and payment, but a nationwide organization of 60,000 members requested more flexibility. Events with sub-events, multiple sessions, or extra items for sale didn't fit the system, so event admins tracked them by hand in Excel spreadsheets, and payment exceptions like refunds and waived fees had minimal functionality.",
       role: "I joined shortly after the initial release and took over as lead developer, directing a team of four developers. We used Azure DevOps for work tracking and CI/CD pipelines to build and release the application.",
       built: [
         { title: "Sub-events and sessions", description: "Extended the event model so one event could contain sub-events and individual sessions, and attendees could register for the specific parts they were attending." },
         { title: "Payment add-ons", description: "Admins could set up extra purchasable items, each with its own price and available quantity, and attendees could add them during registration." },
-        { title: "Payment processing", description: "Built payment processing on the PayPal API, covering partial and full payments for events and add-ons, refunds, and an admin tool for waiving attendee pricing. The system handled about 60,000 payment records." },
+        { title: "Payment processing", description: "Enchanced payment processing on the PayPal API, covering partial and full payments for events and add-ons, refunds, and an admin tool for waiving attendee pricing. The system handled about 60,000 payment records." },
         { title: "Registration prerequisites", description: "Implemented registration and attendance prerequisites based on members' organizational achievements and completed health profiles, writing SQL Server stored procedures against the organization's shared member database." },
       ],
       result: "The platform supported about 10,000 events over two years and roughly 60,000 payment records. Event admins could manage sub-events, sessions, add-ons, refunds, and waived fees inside the app instead of in separate Excel spreadsheets.",
@@ -78,8 +78,8 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "attendee-medical-information",
-    title: "Attendee Medical Information System",
+    slug: "medical-information",
+    title: "Medical Information System",
     summary: "Replaced paper medical forms with an app that gave event medical staff quick access to event attendees' medical histories, medications, conditions, and allergies, and created a digital record of care for when incidents raised legal questions.",
     role: "Developer: on the team from the start",
     tech: ["C#", "ASP.NET MVC", "ASP.NET Web API", "SQL Server", "JavaScript", "Azure DevOps"],
