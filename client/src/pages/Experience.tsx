@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { roles } from "../data/experience";
-import { projects } from "../data/projects";
+import { useApi } from "../hooks/useApi";
+import type { Project } from "../types/project";
 
 function TrailMarker({ highlight = false }: { highlight?: boolean }) {
   return (
@@ -13,6 +14,8 @@ function TrailMarker({ highlight = false }: { highlight?: boolean }) {
 }
 
 export default function Experience() {
+const { data: projects } = useApi<Project[]>("/api/projects");
+
   return (
     <div className="mx-auto max-w-3xl">
       <header>
@@ -67,11 +70,10 @@ export default function Experience() {
               {role.projectSlugs && (
                 <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
                   {role.projectSlugs.map((slug) => {
-                    const project = projects.find((p) => p.slug === slug);
-                    if (!project) return null;
+                    const project = projects?.find((p) => p.slug === slug);
                     return (
                       <Link key={slug} to={`/projects/${slug}`} className="text-sky-400 hover:text-sky-300">
-                        {project.title} case study →
+                        {project ? `${project.title} case study →` : "Case study →"}
                       </Link>
                     );
                   })}

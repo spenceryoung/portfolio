@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { Link, useParams } from "react-router";
-import { projects } from "../data/projects";
+import { ApiError } from "../api/client";
+import { useApi } from "../hooks/useApi";
+import type { Project } from "../types/project";
 import NotFound from "./NotFound";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -14,10 +16,18 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const project = projects.find((p) => p.slug === slug);
+  const { data: project, loading, error } = useApi<Project>(`/api/projects/${slug}`);
 
-  if (!project) {
+  if (loading) {
+    return <div className="mx-auto h-96 max-w-3xl animate-pulse rounded-2xl bg-zinc-950" />;
+  }
+
+  if (error instanceof ApiError && error.status === 404) {
     return <NotFound />;
+  }
+
+  if (error || !project) {
+    return <p className="mx-auto max-w-3xl text-zinc-400">Couldn't load this project right now. Please try again in a moment.</p>;
   }
 
   const { caseStudy } = project;
