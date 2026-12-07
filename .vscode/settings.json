@@ -1,8 +1,16 @@
 {
-	"editor.insertSpaces": true,
-	"editor.detectIndentation": false,
-	"editor.tabSize": 2,
-	"files.associations": {
-		"*.css": "tailwindcss"
-	}
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.tabSize": 2,
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "[csharp]": {
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
+  },
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "appsettings.json": "appsettings.*.json"
+  }
 }
