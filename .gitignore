@@ -1,0 +1,28 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+
+# Node / React
+node_modules/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# Env / local settings
+.env
+.env.*
+!.env.example
+!.env.production
+appsettings.Development.json
+appsettings.Production.json
+appsettings.*.json
+!appsettings.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
