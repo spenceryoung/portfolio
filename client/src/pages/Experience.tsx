@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { roles } from "../data/experience";
+import type { Role } from "../types/role";
 import { useApi } from "../hooks/useApi";
 import type { Project } from "../types/project";
 
@@ -14,7 +14,8 @@ function TrailMarker({ highlight = false }: { highlight?: boolean }) {
 }
 
 export default function Experience() {
-const { data: projects } = useApi<Project[]>("/api/projects");
+  const { data: projects } = useApi<Project[]>("/api/projects");
+  const { data: roles, loading, error } = useApi<Role[]>("/api/experience");
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -23,66 +24,71 @@ const { data: projects } = useApi<Project[]>("/api/projects");
         <p className="mt-4 text-zinc-400">More than 10 years of building software, most recently as a remote engineer and team lead.</p>
       </header>
 
-      <ol className="relative mt-12">
-        {/* The dashed trail line behind the markers */}
-        <div className="absolute bottom-0 left-[19px] top-2 border-l-2 border-dashed border-zinc-700" aria-hidden="true" />
+      {loading && <div className="mt-12 h-96 animate-pulse rounded-2xl bg-zinc-950" />}
+      {error && <p className="mt-12 rounded-xl border border-red-400/30 bg-red-400/5 p-6 text-zinc-300">Couldn't load experience right now. Please try again in a moment.</p>}
 
-        {/* Summit: what's next */}
-        <li className="relative flex gap-6 pb-12">
-          <TrailMarker highlight />
-          <div className="pt-1.5">
-            <p className="font-mono text-sm text-amber-300">Next stop</p>
-            <p className="mt-1 text-zinc-300">A fully remote role on a new team.</p>
-          </div>
-        </li>
+      {roles && (
+        <ol className="relative mt-12">
+          {/* The dashed trail line behind the markers */}
+          <div className="absolute bottom-0 left-[19px] top-2 border-l-2 border-dashed border-zinc-700" aria-hidden="true" />
 
-        {roles.map((role) => (
-          <li key={`${role.organization}-${role.start}`} className="relative flex gap-6 pb-14 last:pb-0">
-            <TrailMarker />
-
-            <div className="min-w-0 flex-1">
-              <p className="font-mono text-sm text-zinc-500">
-                {role.start === role.end ? role.start : `${role.start} – ${role.end}`}
-              </p>
-              <h2 className="mt-1 text-2xl font-semibold">{role.title}</h2>
-              <p className="mt-1 flex flex-wrap items-center gap-x-2 text-zinc-400">
-                {role.organization} · {role.location}
-                {role.remote && <span className="rounded-md border border-emerald-400/40 px-2 py-0.5 text-xs font-medium text-emerald-300">Remote</span>}
-              </p>
-
-              <ul className="mt-5 space-y-3 text-zinc-300">
-                {role.highlights.map((h) => (
-                  <li key={h} className="flex gap-3">
-                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" aria-hidden="true" />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {role.tech.map((t) => (
-                  <li key={t} className="rounded-full bg-zinc-800 px-3 py-1 font-mono text-xs text-zinc-300">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-
-              {role.projectSlugs && (
-                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-                  {role.projectSlugs.map((slug) => {
-                    const project = projects?.find((p) => p.slug === slug);
-                    return (
-                      <Link key={slug} to={`/projects/${slug}`} className="text-sky-400 hover:text-sky-300">
-                        {project ? `${project.title} case study →` : "Case study →"}
-                      </Link>
-                    );
-                  })}
-                </div>
-              )}
+          {/* Summit: what's next */}
+          <li className="relative flex gap-6 pb-12">
+            <TrailMarker highlight />
+            <div className="pt-1.5">
+              <p className="font-mono text-sm text-amber-300">Next stop</p>
+              <p className="mt-1 text-zinc-300">A fully remote role on a new team.</p>
             </div>
           </li>
-        ))}
-      </ol>
+
+          {roles.map((role) => (
+            <li key={role.id} className="relative flex gap-6 pb-14 last:pb-0">
+              <TrailMarker />
+
+              <div className="min-w-0 flex-1">
+                <p className="font-mono text-sm text-zinc-500">
+                  {role.start === role.end ? role.start : `${role.start} – ${role.end}`}
+                </p>
+                <h2 className="mt-1 text-2xl font-semibold">{role.title}</h2>
+                <p className="mt-1 flex flex-wrap items-center gap-x-2 text-zinc-400">
+                  {role.organization} · {role.location}
+                  {role.remote && <span className="rounded-md border border-emerald-400/40 px-2 py-0.5 text-xs font-medium text-emerald-300">Remote</span>}
+                </p>
+
+                <ul className="mt-5 space-y-3 text-zinc-300">
+                  {role.highlights.map((h) => (
+                    <li key={h} className="flex gap-3">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" aria-hidden="true" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {role.tech.map((t) => (
+                    <li key={t} className="rounded-full bg-zinc-800 px-3 py-1 font-mono text-xs text-zinc-300">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+
+                {role.projectSlugs && (
+                  <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+                    {role.projectSlugs.map((slug) => {
+                      const project = projects?.find((p) => p.slug === slug);
+                      return (
+                        <Link key={slug} to={`/projects/${slug}`} className="text-sky-400 hover:text-sky-300">
+                          {project ? `${project.title} case study →` : "Case study →"}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
   );
 }
