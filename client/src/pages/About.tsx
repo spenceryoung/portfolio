@@ -1,11 +1,12 @@
 import SkillsConstellation from "../components/SkillsConstellation";
 import { useApi } from "../hooks/useApi";
 import type { Skill } from "../types/skill";
+import WakingNotice from "../components/WakingNotice";
 
 const strengths = ["Attention to detail", "Optimization", "Problem solving"];
 
 export default function About() {
-  const { data: skills, loading, error } = useApi<Skill[]>("/api/skills");
+  const { data: skills, loading, slow, error } = useApi<Skill[]>("/api/skills");
 
   return (
     <div className="grid items-start gap-12 lg:grid-cols-2">
@@ -30,10 +31,21 @@ export default function About() {
 
       <section>
         <h2 className="font-mono text-sm uppercase tracking-wider text-sky-400 lg:mt-12">Skills</h2>
+        {slow && (
+          <div className="mt-12">
+            <WakingNotice />
+          </div>
+        )}
         <div className="mt-4">
-          {loading && <div className="aspect-[600/380] animate-pulse rounded-2xl border border-zinc-800 bg-zinc-950" />}
-          {error && <p className="rounded-xl border border-red-400/30 bg-red-400/5 p-6 text-zinc-300">Couldn't load skills right now. Please try again in a moment.</p>}
-          {skills && <SkillsConstellation skills={skills} />}
+          {loading && (
+            <div className="aspect-[600/380] animate-pulse rounded-2xl border border-zinc-800 bg-zinc-950" />
+          )}
+          {error && (
+            <p className="rounded-xl border border-red-400/30 bg-red-400/5 p-6 text-zinc-300">Couldn't load skills right now. Please try again in a moment.</p>
+          )}
+          {skills && (
+            <SkillsConstellation skills={skills} />
+          )}
         </div>
       </section>
     </div>

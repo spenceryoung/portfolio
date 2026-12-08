@@ -3,6 +3,8 @@ using Portfolio.Api.Features.Experience;
 using Portfolio.Api.Features.Skills;
 using Azure.Identity;
 using Microsoft.Azure.Cosmos;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -43,8 +45,33 @@ builder.Services.AddSingleton(services =>
 	return client.GetContainer(databaseId, containerId);
 });
 
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+	options.ForwardedHeaders = ForwardedHeaders.XForwardedFor;
+	options.KnownIPNetworks.Clear();
+	options.KnownProxies.Clear();
+});
+
+builder.Services.AddRateLimiter(options =>
+{
+	options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+	options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
+		RateLimitPartition.GetFixedWindowLimiter(
+			partitionKey: context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+			factory: _ => new FixedWindowRateLimiterOptions
+			{
+				PermitLimit = 60,
+				Window = TimeSpan.FromMinutes(1),
+				QueueLimit = 0,
+			}));
+});
+
 var app = builder.Build();
+app.UseForwardedHeaders();
 app.UseCors();
+app.UseRateLimiter();
+
 app.MapProjectEndpoints();
 app.MapExperienceEndpoints();
 app.MapSkillEndpoints();

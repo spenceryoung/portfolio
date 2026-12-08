@@ -4,6 +4,7 @@ import { ApiError } from "../api/client";
 import { useApi } from "../hooks/useApi";
 import type { Project } from "../types/project";
 import NotFound from "./NotFound";
+import WakingNotice from "../components/WakingNotice";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -16,10 +17,19 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const { data: project, loading, error } = useApi<Project>(`/api/projects/${slug}`);
-
+  const { data: project, loading, slow, error } = useApi<Project>(`/api/projects/${slug}`);
+  
   if (loading) {
-    return <div className="mx-auto h-96 max-w-3xl animate-pulse rounded-2xl bg-zinc-950" />;
+    return (
+      <div className="mx-auto max-w-3xl">
+        {slow && (
+          <div className="mb-6">
+            <WakingNotice />
+          </div>
+        )}
+        <div className="h-96 animate-pulse rounded-2xl bg-zinc-950" />
+      </div>
+    );
   }
 
   if (error instanceof ApiError && error.status === 404) {

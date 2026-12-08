@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import type { Role } from "../types/role";
 import { useApi } from "../hooks/useApi";
 import type { Project } from "../types/project";
+import WakingNotice from "../components/WakingNotice";
 
 function TrailMarker({ highlight = false }: { highlight?: boolean }) {
   return (
@@ -15,7 +16,7 @@ function TrailMarker({ highlight = false }: { highlight?: boolean }) {
 
 export default function Experience() {
   const { data: projects } = useApi<Project[]>("/api/projects");
-  const { data: roles, loading, error } = useApi<Role[]>("/api/experience");
+  const { data: roles, loading, slow, error } = useApi<Role[]>("/api/experience");
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -23,10 +24,17 @@ export default function Experience() {
         <h1 className="mt-2 text-4xl font-bold">The trail so far</h1>
         <p className="mt-4 text-zinc-400">More than 10 years of building software, most recently as a remote engineer and team lead.</p>
       </header>
-
-      {loading && <div className="mt-12 h-96 animate-pulse rounded-2xl bg-zinc-950" />}
-      {error && <p className="mt-12 rounded-xl border border-red-400/30 bg-red-400/5 p-6 text-zinc-300">Couldn't load experience right now. Please try again in a moment.</p>}
-
+      {slow && (
+        <div className="mt-12">
+          <WakingNotice />
+        </div>
+      )}
+      {loading && (
+        <div className="mt-12 h-96 animate-pulse rounded-2xl bg-zinc-950" />
+      )}
+      {error && (
+        <p className="mt-12 rounded-xl border border-red-400/30 bg-red-400/5 p-6 text-zinc-300">Couldn't load experience right now. Please try again in a moment.</p>
+      )}
       {roles && (
         <ol className="relative mt-12">
           {/* The dashed trail line behind the markers */}
