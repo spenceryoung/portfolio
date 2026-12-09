@@ -17,7 +17,7 @@ export default function Footer() {
 			</svg>
 
 			<div className="bg-zinc-950">
-				<div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 py-10 sm:flex-row sm:justify-between">
+				<div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 py-10 min-[900px]:flex-row min-[900px]:justify-between">
 					<div className="text-center sm:text-left">
 						<p className="font-mono font-bold">
 							<span className="text-sky-400">&lt;</span>
@@ -47,7 +47,7 @@ export default function Footer() {
 						rel="noreferrer"
 						className="text-sm text-zinc-500 transition-colors hover:text-zinc-300"
 					>
-						Built with React, TypeScript &amp; Tailwind · <span className="underline">View source</span>
+						Built with React, TypeScript, .NET API & Cosmos DB · <span className="underline">View source</span>
 					</a>
 				</div>
 			</div>
