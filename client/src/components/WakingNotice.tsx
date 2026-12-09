@@ -6,7 +6,7 @@ export default function WakingNotice() {
         <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sky-400" />
       </span>
       <p>
-        Waking up the API. It runs on a free server that sleeps when no one's visiting, so the first load can take a few seconds.
+        Waking up the API. It runs on a free server that sleeps when no one's visiting, so the first load can take up to a minute.
       </p>
     </div>
   );

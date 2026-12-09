@@ -67,11 +67,14 @@ builder.Services.AddRateLimiter(options =>
 			}));
 });
 
+builder.Services.AddHealthChecks();
+
 var app = builder.Build();
 app.UseForwardedHeaders();
 app.UseCors();
 app.UseRateLimiter();
 
+app.MapHealthChecks("/health");
 app.MapProjectEndpoints();
 app.MapExperienceEndpoints();
 app.MapSkillEndpoints();
