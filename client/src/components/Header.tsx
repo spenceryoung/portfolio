@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 
 const navLinks = [
 	{ label: "About", to: "/about" },
@@ -21,8 +21,10 @@ function mobileLinkClass({ isActive }: { isActive: boolean }) {
 }
 
 export default function Header() {
-	const [menuOpen, setMenuOpen] = useState(false);
-	const closeMenu = () => setMenuOpen(false);
+	const { pathname } = useLocation();
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const menuOpen = openPath === pathname;
+  const closeMenu = () => setOpenPath(null);
 
 	// While the menu is open: stop the page behind it from scrolling and let the Escape key close it.
 	useEffect(() => {
@@ -31,7 +33,7 @@ export default function Header() {
 		document.body.style.overflow = "hidden";
 
 		const handleKeyDown = (e: KeyboardEvent) => {
-			if (e.key === "Escape") setMenuOpen(false);
+			if (e.key === "Escape") setOpenPath(null);
 		};
 		window.addEventListener("keydown", handleKeyDown);
 
@@ -46,7 +48,7 @@ export default function Header() {
 		<>
 			<header className="sticky top-0 z-50 bg-zinc-950 backdrop-blur">
 				<div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-					<Link to="/" onClick={closeMenu} className="font-mono text-lg font-bold">
+					<Link to="/" onClick={() => { if (pathname === "/") closeMenu(); }} className="font-mono text-lg font-bold">
 						<span className="text-sky-400">&lt;</span>
 						Spencer Young
 						<span className="text-sky-400"> /&gt;</span>
@@ -64,7 +66,7 @@ export default function Header() {
 					{/* Hamburger button */}
 					<button
 						type="button"
-						onClick={() => setMenuOpen((open) => !open)}
+						onClick={() => setOpenPath(menuOpen ? null : pathname)}
 						aria-label={menuOpen ? "Close menu" : "Open menu"}
 						aria-expanded={menuOpen}
 						aria-controls="mobile-menu"
@@ -90,7 +92,7 @@ export default function Header() {
 					className="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col items-center justify-center gap-8 bg-zinc-900 md:hidden"
 				>
 					{navLinks.map((link) => (
-						<NavLink key={link.to} to={link.to} onClick={closeMenu} className={mobileLinkClass}>
+						<NavLink key={link.to} to={link.to} onClick={() => { if (link.to === pathname) closeMenu(); }} className={mobileLinkClass}>
 							{link.label}
 						</NavLink>
 					))}

@@ -1,7 +1,4 @@
-import MoonPhase from "./MoonPhase";
-import { getMoonPhase } from "../utils/moonPhase";
-
-const moon = getMoonPhase(new Date());
+import Moon from "./Moon";
 
 // Static scene data: created once, outside the component.
 const stars = Array.from({ length: 70 }, (_, i) => ({
@@ -27,7 +24,7 @@ const frontMountains =
 
 export default function HomeIntro() {
   return (
-    <section className="relative h-[600px] overflow-hidden rounded-2xl bg-gradient-to-b from-zinc-950 to-zinc-900 sm:h-[640px] lg:h-[680px]">
+    <section className="relative h-150 overflow-hidden rounded-2xl bg-linear-to-b from-zinc-950 to-zinc-900 sm:h-160 lg:h-170">
       {/* The landscape */}
       <svg
         className="absolute inset-0 h-full w-full"
@@ -53,7 +50,7 @@ export default function HomeIntro() {
           <circle key={star.id} cx={star.x} cy={star.y} r={star.r} className="fill-zinc-300" />
         ))}
 
-        <MoonPhase x={820} y={330} />
+        <Moon x={820} y={330} />
 
         {/* Mountains */}
         <path d={backMountains} className="fill-zinc-800" />
@@ -103,14 +100,14 @@ export default function HomeIntro() {
             strokeWidth="2"
             strokeLinecap="round"
             className="stroke-zinc-200"
-            opacity={glint.opacity * moon.illumination}
+            opacity={glint.opacity}
           />
         ))}
       </svg>
 
       {/* Shooting star */}
-      <div className="absolute left-[15%] top-[12%] rotate-[25deg]" aria-hidden="true">
-        <div className="h-px w-24 bg-gradient-to-r from-transparent to-zinc-100 opacity-0 motion-safe:animate-shooting-star" />
+      <div className="absolute left-[15%] top-[12%] rotate-25" aria-hidden="true">
+        <div className="h-px w-24 bg-linear-to-r from-transparent to-zinc-100 opacity-0 motion-safe:animate-shooting-star" />
       </div>
 
       {/* Intro text */}

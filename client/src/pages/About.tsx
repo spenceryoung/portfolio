@@ -38,7 +38,7 @@ export default function About() {
         )}
         <div className="mt-4">
           {loading && (
-            <div className="aspect-[600/380] animate-pulse rounded-2xl bg-zinc-950" />
+            <div className="aspect-600/380 animate-pulse rounded-2xl bg-zinc-950" />
           )}
           {error && (
             <p className="rounded-xl border border-red-400/30 bg-red-400/5 p-6 text-zinc-300">Couldn't load skills right now. Please try again in a moment.</p>

@@ -12,7 +12,7 @@ export default function FourOhFour() {
   
     return (
       <div className="text-center">
-        <div className="relative h-[300px] overflow-hidden rounded-2xl bg-gradient-to-b from-zinc-950 to-zinc-900 sm:h-[420px]">
+        <div className="relative h-75 overflow-hidden rounded-2xl bg-linear-to-b from-zinc-950 to-zinc-900 sm:h-105">
           {/* Stars */}
           {stars.map((star) => (
             <span

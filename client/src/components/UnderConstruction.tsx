@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import MoonPhase from "./MoonPhase";
+import Moon from "./Moon";
 
 type UnderConstructionProps = {
 	page: string;
@@ -19,7 +19,7 @@ export default function UnderConstruction({
 }: UnderConstructionProps) {
 	return (
 		<div className="text-center">
-			<div className="relative h-[360px] overflow-hidden rounded-2xl bg-gradient-to-b from-zinc-950 to-zinc-900 sm:h-[420px] lg:h-[460px]">
+			<div className="relative h-90 overflow-hidden rounded-2xl bg-linear-to-b from-zinc-950 to-zinc-900 sm:h-105 lg:h-115">
 				<svg
 					className="absolute inset-0 h-full w-full"
 					viewBox="0 0 1000 500"
@@ -41,7 +41,7 @@ export default function UnderConstruction({
 						<circle key={star.id} cx={star.x} cy={star.y} r={star.r} className="fill-zinc-300" />
 					))}
 
-					<MoonPhase x={650} y={190} />
+					<Moon x={680} y={190} />
 
 					{/* Mountains and ground */}
 					<path
