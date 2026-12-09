@@ -4,7 +4,7 @@ import type { Project } from "../types/project";
 import WakingNotice from "../components/WakingNotice";
 
 function ProjectCardSkeleton() {
-  return <div className="h-72 animate-pulse rounded-2xl border border-zinc-800 bg-zinc-950" />;
+  return <div className="h-72 animate-pulse rounded-2xl bg-zinc-950" />;
 }
 
 export default function Projects() {
