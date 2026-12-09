@@ -1,0 +1,16 @@
+name: Keep API warm
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping health endpoint
+        run: curl --fail --silent --show-error --max-time 90 --retry 2 "${{ vars.VITE_API_URL }}/health"
