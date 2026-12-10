@@ -7,7 +7,7 @@ type Result<T> = {
   error: Error | null;
 };
 
-const SLOW_AFTER_MS = 3000;
+const SLOW_AFTER_MS = 5000;
 
 export function useApi<T>(path: string) {
   const [result, setResult] = useState<Result<T> | null>(null);
