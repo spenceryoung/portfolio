@@ -45,9 +45,9 @@ export default function Footer() {
 						href="https://github.com/spenceryoung/portfolio"
 						target="_blank"
 						rel="noreferrer"
-						className="text-sm text-zinc-500 transition-colors hover:text-zinc-300"
+						className="text-sm text-zinc-500 transition-colors hover:text-zinc-300 text-center"
 					>
-						Built with React, TypeScript, .NET API & Cosmos DB · <span className="underline">View source</span>
+						Built with React, TypeScript, .NET API & Cosmos DB - <span className="underline">View source</span>
 					</a>
 				</div>
 			</div>
