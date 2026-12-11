@@ -5,6 +5,7 @@ using Azure.Identity;
 using Microsoft.Azure.Cosmos;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -74,7 +75,10 @@ app.UseForwardedHeaders();
 app.UseCors();
 app.UseRateLimiter();
 
-app.MapHealthChecks("/health");
+app.MapHealthChecks("/health", new HealthCheckOptions
+{
+	ResponseWriter = (context, report) => context.Response.WriteAsJsonAsync(new { status = report.Status.ToString() }),
+});
 app.MapProjectEndpoints();
 app.MapExperienceEndpoints();
 app.MapSkillEndpoints();
