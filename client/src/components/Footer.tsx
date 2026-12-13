@@ -1,13 +1,10 @@
-import { useEffect, useState } from "react";
-import { apiGet } from "../api/client";
+import { useApiStatus } from "../hooks/useApiStatus";
+import type { ApiStatus } from "../hooks/useApiStatus";
 
 const links = [
   { label: "GitHub", href: "https://github.com/spenceryoung" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/spencer-y-228877b2" }
 ];
-
-type ApiStatus = "checking" | "online" | "offline";
-type HealthResponse = { status: string };
 
 const statusStyles: Record<ApiStatus, { dot: string; label: string }> = {
   checking: { dot: "bg-zinc-500 animate-pulse", label: "Checking API..." },
@@ -17,22 +14,7 @@ const statusStyles: Record<ApiStatus, { dot: string; label: string }> = {
 
 export default function Footer() {
   const year = new Date().getFullYear();
-  const [apiStatus, setApiStatus] = useState<ApiStatus>("checking");
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 5000);
-
-    apiGet<HealthResponse>("/health", controller.signal)
-      .then((health) => setApiStatus(health.status === "Healthy" ? "online" : "offline"))
-      .catch(() => setApiStatus("offline"))
-      .finally(() => clearTimeout(timeout));
-
-    return () => {
-      clearTimeout(timeout);
-      controller.abort();
-    };
-  }, []);
+  const apiStatus = useApiStatus();
 
   const status = statusStyles[apiStatus];
 
