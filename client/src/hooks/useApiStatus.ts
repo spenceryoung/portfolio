@@ -8,14 +8,27 @@ const ATTEMPT_TIMEOUT_MS = 15000;
 const RETRY_DELAY_MS = 3000;
 const CHECK_INTERVAL_MS = 60000;
 
-// Waits for the given time, but finishes early if the signal is aborted
-function delay(ms: number, signal: AbortSignal) {
+// Waits for the given time. Finishes early if the signal is aborted,
+// or (when wakeOnVisible is true) as soon as the tab becomes visible.
+function wait(ms: number, signal: AbortSignal, wakeOnVisible = false) {
   return new Promise<void>((resolve) => {
-    const timer = setTimeout(resolve, ms);
-    signal.addEventListener("abort", () => {
+    const finish = () => {
       clearTimeout(timer);
+      signal.removeEventListener("abort", finish);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       resolve();
-    }, { once: true });
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") finish();
+    };
+
+    const timer = setTimeout(finish, ms);
+    signal.addEventListener("abort", finish);
+
+    if (wakeOnVisible) {
+      document.addEventListener("visibilitychange", onVisibilityChange);
+    }
   });
 }
 
@@ -40,7 +53,7 @@ export function useApiStatus() {
         }
 
         if (attempt < ATTEMPTS) {
-          await delay(RETRY_DELAY_MS, controller.signal);
+          await wait(RETRY_DELAY_MS, controller.signal);
         }
       }
 
@@ -48,15 +61,18 @@ export function useApiStatus() {
     }
 
     async function run() {
+      let firstCheck = true;
+
       while (!controller.signal.aborted) {
-        if (document.visibilityState === "visible") {
+        if (firstCheck || document.visibilityState === "visible") {
+          firstCheck = false;
           const online = await checkOnce();
 
           if (controller.signal.aborted) return;
           setStatus(online ? "online" : "offline");
         }
 
-        await delay(CHECK_INTERVAL_MS, controller.signal);
+        await wait(CHECK_INTERVAL_MS, controller.signal, true);
       }
     }
 
