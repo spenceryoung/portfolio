@@ -6,6 +6,7 @@ using Microsoft.Azure.Cosmos;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Portfolio.Api.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -68,7 +69,7 @@ builder.Services.AddRateLimiter(options =>
 			}));
 });
 
-builder.Services.AddHealthChecks();
+builder.Services.AddHealthChecks().AddCheck<CosmosHealthCheck>("cosmos");
 
 var app = builder.Build();
 app.UseForwardedHeaders();
