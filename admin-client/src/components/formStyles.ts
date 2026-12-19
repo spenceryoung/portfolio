@@ -1,0 +1,1 @@
+export const inputClass = "w-full rounded border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-zinc-400 focus:outline-none disabled:text-zinc-500";
