@@ -6,6 +6,7 @@ import Field from "../../components/Field";
 import { inputClass } from "../../components/formStyles";
 import type { CaseStudy, ProjectInput } from "../../types/project";
 import CaseStudyFields from "../../components/CaseStudyFields";
+import LoadError from "../../components/LoadError";
 
 type FormValues = {
   slug: string;
@@ -32,6 +33,7 @@ export default function ProjectForm() {
   const [isLoading, setIsLoading] = useState(!isNew);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldError[]>([]);
 
   useEffect(() => {
@@ -54,7 +56,7 @@ export default function ProjectForm() {
         });
         setCaseStudy(project.caseStudy ?? null);
       })
-      .catch((err: Error) => setError(err.message))
+      .catch((err: Error) => setLoadError(err.message))
       .finally(() => setIsLoading(false));
   }, [slug]);
 
@@ -108,6 +110,10 @@ export default function ProjectForm() {
   if (isLoading) {
     return <p className="text-zinc-400">Loading project...</p>;
   }
+
+  if (loadError) {
+  return <LoadError message={loadError} backTo="/projects" backLabel="Back to Projects" />;
+}
 
   return (
     <section>

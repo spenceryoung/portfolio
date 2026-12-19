@@ -7,6 +7,7 @@ import Field from "../../components/Field";
 import { inputClass } from "../../components/formStyles";
 import type { Project } from "../../types/project";
 import type { Role } from "../../types/role";
+import LoadError from "../../components/LoadError";
 
 type FormValues = {
   id: string;
@@ -34,6 +35,7 @@ export default function RoleForm() {
   const [isLoading, setIsLoading] = useState(!isNew);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldError[]>([]);
 
   useEffect(() => {
@@ -63,7 +65,7 @@ export default function RoleForm() {
           order: String(role.order)
         });
       })
-      .catch((err: Error) => setError(err.message))
+      .catch((err: Error) => setLoadError(err.message))
       .finally(() => setIsLoading(false));
   }, [id]);
 
@@ -121,6 +123,10 @@ export default function RoleForm() {
 
   if (isLoading) {
     return <p className="text-zinc-400">Loading role...</p>;
+  }
+
+  if (loadError) {
+    return <LoadError message={loadError} backTo="/roles" backLabel="Back to Experience" />;
   }
 
   return (

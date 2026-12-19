@@ -5,6 +5,7 @@ import { createSkill, getSkills, updateSkill } from "../../api/skills";
 import Field from "../../components/Field";
 import { inputClass } from "../../components/formStyles";
 import type { Skill } from "../../types/skill";
+import LoadError from "../../components/LoadError";
 
 type FormValues = {
   id: string;
@@ -27,6 +28,7 @@ export default function SkillForm() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldError[]>([]);
 
   useEffect(() => {
@@ -41,7 +43,7 @@ export default function SkillForm() {
         const skill = skills.find(s => s.id === id);
 
         if (!skill) {
-          setError(`Skill "${id}" not found`);
+          setLoadError(`Skill "${id}" not found`);
           return;
         }
 
@@ -54,7 +56,7 @@ export default function SkillForm() {
           connectsTo: skill.connectsTo ?? []
         });
       })
-      .catch((err: Error) => setError(err.message))
+      .catch((err: Error) => setLoadError(err.message))
       .finally(() => setIsLoading(false));
   }, [id]);
 
@@ -112,6 +114,10 @@ export default function SkillForm() {
 
   if (isLoading) {
     return <p className="text-zinc-400">Loading skill...</p>;
+  }
+
+  if (loadError) {
+    return <LoadError message={loadError} backTo="/skills" backLabel="Back to Skills" />;
   }
 
   return (
