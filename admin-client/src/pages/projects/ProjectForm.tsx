@@ -21,7 +21,7 @@ type FormValues = {
 };
 
 const emptyForm: FormValues = { slug: "", title: "", summary: "", role: "", tech: "", liveUrl: "", repoUrl: "", confidential: false, order: "" };
-const emptyCaseStudy: CaseStudy = { problem: "", role: "", built: [], result: "" };
+const emptyCaseStudy: CaseStudy = { problem: "", role: "", built: [{ title: "", description: "" }], result: "" };
 
 export default function ProjectForm() {
   const { slug } = useParams();
@@ -118,9 +118,7 @@ export default function ProjectForm() {
   return (
     <section>
       <h2 className="mb-6 text-2xl font-semibold">{isNew ? "New project" : `Edit: ${values.title}`}</h2>
-
-      {error && <p className="mb-6 rounded border border-red-900 bg-red-950 p-3 text-red-300">{error}</p>}
-
+      
       <form onSubmit={handleSubmit} className="space-y-5">
         <Field label="Slug" error={errorFor("slug")}>
           <input className={inputClass} value={values.slug} onChange={e => updateField("slug", e.target.value)} disabled={!isNew} required />
@@ -171,6 +169,8 @@ export default function ProjectForm() {
 
           {caseStudy && <CaseStudyFields value={caseStudy} onChange={setCaseStudy} errorFor={errorFor} />}
         </fieldset>
+
+        {error && <p className="rounded border border-red-900 bg-red-950 p-3 text-red-300">{error}</p>}
 
         <div className="flex gap-3 pt-2">
           <button type="submit" disabled={isSaving} className="rounded bg-zinc-100 px-4 py-2 font-medium text-zinc-900 hover:bg-zinc-300 disabled:opacity-50">{isSaving ? "Saving..." : "Save"}</button>

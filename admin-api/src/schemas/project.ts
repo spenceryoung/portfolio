@@ -9,7 +9,7 @@ const builtItemSchema = z.object({
 const caseStudySchema = z.object({
   problem: z.string().min(1),
   role: z.string().min(1),
-  built: z.array(builtItemSchema),
+  built: z.array(builtItemSchema).min(1, "Add at least one item to what was built"),
   result: z.string().min(1)
 });
 

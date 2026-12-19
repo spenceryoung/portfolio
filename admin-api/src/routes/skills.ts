@@ -37,6 +37,11 @@ skillsRouter.post("/", async (req, res) => {
     return;
   }
 
+  if (await isNameTaken(result.data.name)) {
+    res.status(409).json({ errors: [{ field: "name", message: `A skill named "${result.data.name}" already exists` }] });
+    return;
+  }
+
   const item: SkillItem = { ...result.data, type: partitionKey };
 
   try {
@@ -62,6 +67,11 @@ skillsRouter.put("/:id", async (req, res) => {
 
   if (result.data.id !== req.params.id) {
     res.status(400).json({ errors: [{ field: "id", message: "Id can't be changed. Create a new skill and delete the old one instead." }] });
+    return;
+  }
+
+  if (await isNameTaken(result.data.name, result.data.id)) {
+    res.status(409).json({ errors: [{ field: "name", message: `A skill named "${result.data.name}" already exists` }] });
     return;
   }
 
@@ -93,3 +103,18 @@ skillsRouter.delete("/:id", async (req, res) => {
     throw error;
   }
 });
+
+async function isNameTaken(name: string, excludeId?: string): Promise<boolean> {
+  const { resources } = await container.items
+    .query<{ id: string }>({
+      query: "SELECT TOP 1 c.id FROM c WHERE c.type = @type AND LOWER(c.name) = LOWER(@name) AND c.id != @excludeId",
+      parameters: [
+        { name: "@type", value: partitionKey },
+        { name: "@name", value: name },
+        { name: "@excludeId", value: excludeId ?? "" }
+      ]
+    }, { partitionKey })
+    .fetchAll();
+
+  return resources.length > 0;
+}

@@ -50,6 +50,8 @@ export default function CaseStudyFields({ value, onChange, errorFor }: CaseStudy
           ))}
         </div>
 
+        {errorFor("caseStudy.built") && <p className="mt-2 text-sm text-red-400">{errorFor("caseStudy.built")}</p>}
+
         <button type="button" onClick={addBuiltItem} className="mt-3 rounded border border-zinc-700 px-3 py-1 text-sm hover:bg-zinc-800">Add item</button>
       </div>
 

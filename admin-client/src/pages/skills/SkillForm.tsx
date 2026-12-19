@@ -124,8 +124,6 @@ export default function SkillForm() {
     <section>
       <h2 className="mb-6 text-2xl font-semibold">{isNew ? "New skill" : `Edit: ${values.name}`}</h2>
 
-      {error && <p className="mb-6 rounded border border-red-900 bg-red-950 p-3 text-red-300">{error}</p>}
-
       <form onSubmit={handleSubmit} className="space-y-5">
         <Field label="Id" error={errorFor("id")}>
           <input className={inputClass} value={values.id} onChange={e => updateField("id", e.target.value)} disabled={!isNew} placeholder="restful-apis" required />
@@ -172,6 +170,8 @@ export default function SkillForm() {
 
           {errorFor("connectsTo") && <p className="mt-2 text-sm text-red-400">{errorFor("connectsTo")}</p>}
         </fieldset>
+
+        {error && <p className="mb-6 rounded border border-red-900 bg-red-950 p-3 text-red-300">{error}</p>}
 
         <div className="flex gap-3 pt-2">
           <button type="submit" disabled={isSaving} className="rounded bg-zinc-100 px-4 py-2 font-medium text-zinc-900 hover:bg-zinc-300 disabled:opacity-50">{isSaving ? "Saving..." : "Save"}</button>
