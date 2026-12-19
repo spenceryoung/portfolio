@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { deleteProject, getProjects } from "../api/projects";
-import type { Project } from "../types/project";
+import { deleteProject, getProjects } from "../../api/projects";
+import type { Project } from "../../types/project";
 
 export default function Projects() {
   const [projects, setProjects] = useState<Project[]>([]);

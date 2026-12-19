@@ -1,10 +1,11 @@
 import { useEffect, useState, type SubmitEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { ApiError, createProject, getProject, updateProject, type FieldError } from "../api/projects";
-import Field from "../components/Field";
-import { inputClass } from "../components/formStyles";
-import type { CaseStudy, ProjectInput } from "../types/project";
-import CaseStudyFields from "../components/CaseStudyFields";
+import { ApiError, type FieldError } from "../../api/client";
+import { createProject, getProject, updateProject } from "../../api/projects";
+import Field from "../../components/Field";
+import { inputClass } from "../../components/formStyles";
+import type { CaseStudy, ProjectInput } from "../../types/project";
+import CaseStudyFields from "../../components/CaseStudyFields";
 
 type FormValues = {
   slug: string;

@@ -8,4 +8,8 @@
   body {
     @apply bg-zinc-950 text-zinc-100;
   }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
 }

@@ -1,6 +1,5 @@
 import { z } from "zod";
-
-const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+import { slugSchema } from "./shared.ts";
 
 const builtItemSchema = z.object({
   title: z.string().min(1),
@@ -15,7 +14,7 @@ const caseStudySchema = z.object({
 });
 
 export const projectSchema = z.object({
-  slug: z.string().regex(slugPattern, "Use lowercase letters, numbers and hyphens, like feature-flags"),
+  slug: slugSchema,
   title: z.string().min(1),
   summary: z.string().min(1),
   role: z.string().min(1),
