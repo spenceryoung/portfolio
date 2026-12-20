@@ -52,6 +52,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 	options.ForwardedHeaders = ForwardedHeaders.XForwardedFor;
 	options.KnownIPNetworks.Clear();
 	options.KnownProxies.Clear();
+	options.ForwardLimit = 1;
 });
 
 builder.Services.AddRateLimiter(options =>

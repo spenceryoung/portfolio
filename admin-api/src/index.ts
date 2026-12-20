@@ -10,7 +10,7 @@ try {
   process.exit(1);
 }
 
-app.listen(config.PORT, (error) => {
+app.listen(config.PORT, "127.0.0.1", (error) => {
   if (error) throw error;
-  console.log(`Admin API running at http://localhost:${config.PORT}`);
+  console.log(`Admin API running at http://127.0.0.1:${config.PORT}`);
 });
