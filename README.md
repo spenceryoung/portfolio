@@ -120,5 +120,3 @@ npm run dev
 The admin UI runs at http://localhost:5174 and the admin API at http://localhost:3001.
 
 **Note:** the admin tool writes to the same database the live site reads from, so changes appear on the public site right away.
-
-## More To Come
