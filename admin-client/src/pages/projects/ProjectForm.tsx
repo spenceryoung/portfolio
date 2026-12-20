@@ -1,12 +1,13 @@
-import { useEffect, useState, type SubmitEvent } from "react";
+import { useEffect, useState } from "react";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { Link, useNavigate, useParams } from "react-router";
 import { ApiError, type FieldError } from "../../api/client";
 import { createProject, getProject, updateProject } from "../../api/projects";
+import CaseStudyFields from "../../components/CaseStudyFields";
 import Field from "../../components/Field";
 import { inputClass } from "../../components/formStyles";
-import type { CaseStudy, ProjectInput } from "../../types/project";
-import CaseStudyFields from "../../components/CaseStudyFields";
 import LoadError from "../../components/LoadError";
+import type { CaseStudy, ProjectInput } from "../../types/project";
 
 type FormValues = {
   slug: string;
@@ -17,22 +18,42 @@ type FormValues = {
   liveUrl: string;
   repoUrl: string;
   confidential: boolean;
+  includeCaseStudy: boolean;
+  caseStudy: CaseStudy;
 };
 
-const emptyForm: FormValues = { slug: "", title: "", summary: "", role: "", tech: "", liveUrl: "", repoUrl: "", confidential: false };
 const emptyCaseStudy: CaseStudy = { problem: "", role: "", built: [{ title: "", description: "" }], result: "" };
+
+const emptyForm: FormValues = { slug: "", title: "", summary: "", role: "", tech: "", liveUrl: "", repoUrl: "", confidential: false, includeCaseStudy: false, caseStudy: emptyCaseStudy };
+
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function isUrlOrEmpty(value: string) {
+  if (value.trim() === "") {
+    return true;
+  }
+
+  try {
+    new URL(value);
+    return true;
+  } catch {
+    return "Enter a full URL, like https://example.com";
+  }
+}
 
 export default function ProjectForm() {
   const { slug } = useParams();
   const isNew = !slug;
   const navigate = useNavigate();
 
-  const [values, setValues] = useState<FormValues>(emptyForm);
-  const [caseStudy, setCaseStudy] = useState<CaseStudy | null>(null);
+  const methods = useForm<FormValues>({ defaultValues: emptyForm });
+  const { register, handleSubmit, reset, setValue, control, formState: { errors, isSubmitting } } = methods;
+  const title = useWatch({ control: control, name: "title" });
+  const includeCaseStudy = useWatch({ control: control, name: "includeCaseStudy" });
+
   const [isLoading, setIsLoading] = useState(!isNew);
-  const [isSaving, setIsSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldError[]>([]);
 
   useEffect(() => {
@@ -42,7 +63,7 @@ export default function ProjectForm() {
 
     getProject(slug)
       .then(project => {
-        setValues({
+        reset({
           slug: project.slug,
           title: project.title,
           summary: project.summary,
@@ -50,30 +71,35 @@ export default function ProjectForm() {
           tech: project.tech.join(", "),
           liveUrl: project.liveUrl ?? "",
           repoUrl: project.repoUrl ?? "",
-          confidential: project.confidential
+          confidential: project.confidential,
+          includeCaseStudy: project.caseStudy != null,
+          caseStudy: project.caseStudy ?? emptyCaseStudy
         });
-        setCaseStudy(project.caseStudy ?? null);
       })
       .catch((err: Error) => setLoadError(err.message))
       .finally(() => setIsLoading(false));
-  }, [slug]);
-
-  function updateField<K extends keyof FormValues>(field: K, value: FormValues[K]) {
-    setValues(current => ({ ...current, [field]: value }));
-  }
+  }, [slug, reset]);
 
   function errorFor(field: string) {
     return fieldErrors.find(e => e.field === field)?.message;
   }
 
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setIsSaving(true);
-    setError(null);
+  function fieldError(field: "slug" | "title" | "summary" | "role" | "tech" | "liveUrl" | "repoUrl") {
+    return errors[field]?.message ?? errorFor(field);
+  }
+
+  async function onSubmit(values: FormValues) {
+    setSaveError(null);
     setFieldErrors([]);
 
+    if (values.includeCaseStudy && values.caseStudy.built.length === 0) {
+      setFieldErrors([{ field: "caseStudy.built", message: "Add at least one item to what was built" }]);
+      setSaveError("Fix the highlighted fields and try again.");
+      return;
+    }
+
     const input: ProjectInput = {
-      slug: values.slug.trim(),
+      slug: isNew ? values.slug.trim() : slug,
       title: values.title.trim(),
       summary: values.summary.trim(),
       role: values.role.trim(),
@@ -81,7 +107,7 @@ export default function ProjectForm() {
       liveUrl: values.liveUrl.trim() || null,
       repoUrl: values.repoUrl.trim() || null,
       confidential: values.confidential,
-      caseStudy: caseStudy
+      caseStudy: values.includeCaseStudy ? values.caseStudy : null
     };
 
     try {
@@ -95,12 +121,10 @@ export default function ProjectForm() {
     } catch (err) {
       if (err instanceof ApiError) {
         setFieldErrors(err.fieldErrors);
-        setError(err.fieldErrors.length > 0 ? "Fix the highlighted fields and try again." : err.message);
+        setSaveError(err.fieldErrors.length > 0 ? "Fix the highlighted fields and try again." : err.message);
       } else {
-        setError("Save failed");
+        setSaveError("Save failed");
       }
-    } finally {
-      setIsSaving(false);
     }
   }
 
@@ -109,67 +133,69 @@ export default function ProjectForm() {
   }
 
   if (loadError) {
-  return <LoadError message={loadError} backTo="/projects" backLabel="Back to Projects" />;
-}
+    return <LoadError message={loadError} backTo="/projects" backLabel="Back to projects" />;
+  }
 
   return (
     <section>
-      <h2 className="mb-6 text-2xl font-semibold">{isNew ? "New project" : `Edit: ${values.title}`}</h2>
-      
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <Field label="Slug" error={errorFor("slug")}>
-          <input className={inputClass} value={values.slug} onChange={e => updateField("slug", e.target.value)} disabled={!isNew} required />
-        </Field>
+      <h2 className="mb-6 text-2xl font-semibold">{isNew ? "New project" : `Edit: ${title}`}</h2>
 
-        <Field label="Title" error={errorFor("title")}>
-          <input className={inputClass} value={values.title} onChange={e => updateField("title", e.target.value)} required />
-        </Field>
-
-        <Field label="Summary" error={errorFor("summary")}>
-          <textarea className={inputClass} rows={3} value={values.summary} onChange={e => updateField("summary", e.target.value)} required />
-        </Field>
-
-        <Field label="Role" error={errorFor("role")}>
-          <input className={inputClass} value={values.role} onChange={e => updateField("role", e.target.value)} required />
-        </Field>
-
-        <Field label="Tech (comma-separated)" error={errorFor("tech")}>
-          <input className={inputClass} value={values.tech} onChange={e => updateField("tech", e.target.value)} placeholder="C#, ASP.NET Core, SQL Server" />
-        </Field>
-
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Live URL" error={errorFor("liveUrl")}>
-            <input className={inputClass} type="url" value={values.liveUrl} onChange={e => updateField("liveUrl", e.target.value)} />
+      <FormProvider {...methods}>
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+          <Field label="Slug" error={fieldError("slug")}>
+            <input className={inputClass} {...register("slug", { required: "Slug is required", pattern: { value: slugPattern, message: "Use lowercase letters, numbers and hyphens, like feature-flags" } })} disabled={!isNew} />
           </Field>
 
-          <Field label="Repo URL" error={errorFor("repoUrl")}>
-            <input className={inputClass} type="url" value={values.repoUrl} onChange={e => updateField("repoUrl", e.target.value)} />
+          <Field label="Title" error={fieldError("title")}>
+            <input className={inputClass} {...register("title", { required: "Title is required" })} />
           </Field>
-        </div>
 
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={values.confidential} onChange={e => updateField("confidential", e.target.checked)} />
-          <span className="text-sm text-zinc-300">Confidential (work project that can't be shared publicly)</span>
-        </label>
+          <Field label="Summary" error={fieldError("summary")}>
+            <textarea className={inputClass} rows={3} {...register("summary", { required: "Summary is required" })} />
+          </Field>
 
-        <fieldset className="space-y-5 rounded border border-zinc-800 p-5">
-          <legend className="px-2 text-lg font-semibold">Case study</legend>
+          <Field label="Role" error={fieldError("role")}>
+            <input className={inputClass} {...register("role", { required: "Role is required" })} />
+          </Field>
+
+          <Field label="Tech (comma-separated)" error={fieldError("tech")}>
+            <input className={inputClass} {...register("tech")} placeholder="C#, ASP.NET Core, SQL Server" />
+          </Field>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label="Live URL" error={fieldError("liveUrl")}>
+              <input className={inputClass} type="url" {...register("liveUrl", { validate: isUrlOrEmpty })} />
+            </Field>
+
+            <Field label="Repo URL" error={fieldError("repoUrl")}>
+              <input className={inputClass} type="url" {...register("repoUrl", { validate: isUrlOrEmpty })} />
+            </Field>
+          </div>
 
           <label className="flex items-center gap-2">
-            <input type="checkbox" checked={caseStudy !== null} onChange={e => setCaseStudy(e.target.checked ? emptyCaseStudy : null)} />
-            <span className="text-sm text-zinc-300">Include a case study for this project</span>
+            <input type="checkbox" {...register("confidential")} />
+            <span className="text-sm text-zinc-300">Confidential (work project that can't be shared publicly)</span>
           </label>
 
-          {caseStudy && <CaseStudyFields value={caseStudy} onChange={setCaseStudy} errorFor={errorFor} />}
-        </fieldset>
+          <fieldset className="space-y-5 rounded border border-zinc-800 p-5">
+            <legend className="px-2 text-lg font-semibold">Case study</legend>
 
-        {error && <p className="rounded border border-red-900 bg-red-950 p-3 text-red-300">{error}</p>}
+            <label className="flex items-center gap-2">
+              <input type="checkbox" {...register("includeCaseStudy", { onChange: e => { if (!e.target.checked) setValue("caseStudy", emptyCaseStudy); } })} />
+              <span className="text-sm text-zinc-300">Include a case study for this project</span>
+            </label>
 
-        <div className="flex gap-3 pt-2">
-          <button type="submit" disabled={isSaving} className="rounded bg-zinc-100 px-4 py-2 font-medium text-zinc-900 hover:bg-zinc-300 disabled:opacity-50">{isSaving ? "Saving..." : "Save"}</button>
-          <Link to="/projects" className="rounded border border-zinc-700 px-4 py-2 hover:bg-zinc-800">Cancel</Link>
-        </div>
-      </form>
+            {includeCaseStudy && <CaseStudyFields errorFor={errorFor} />}
+          </fieldset>
+
+          {saveError && <p className="rounded border border-red-900 bg-red-950 p-3 text-red-300">{saveError}</p>}
+
+          <div className="flex gap-3 pt-2">
+            <button type="submit" disabled={isSubmitting} className="rounded bg-zinc-100 px-4 py-2 font-medium text-zinc-900 hover:bg-zinc-300 disabled:opacity-50">{isSubmitting ? "Saving..." : "Save"}</button>
+            <Link to="/projects" className="rounded border border-zinc-700 px-4 py-2 hover:bg-zinc-800">Cancel</Link>
+          </div>
+        </form>
+      </FormProvider>
     </section>
   );
 }

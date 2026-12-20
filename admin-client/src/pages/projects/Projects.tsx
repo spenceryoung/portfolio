@@ -57,7 +57,7 @@ export default function Projects() {
             </div>
             <div className="flex gap-2">
               <Link to={`/projects/${project.slug}`} className="rounded border border-zinc-700 px-3 py-1 hover:bg-zinc-800">Edit</Link>
-              <button type="button" onClick={() => handleDelete(project)} className="rounded border border-red-900 px-3 py-1 text-red-400 hover:bg-red-950">Delete</button>
+              <button type="button" onClick={() => handleDelete(project)} aria-label={`Delete ${project.title}`} className="rounded border border-red-900 px-3 py-1 text-red-400 hover:bg-red-950">Delete</button>
             </div>
           </li>
         ))}
