@@ -1,21 +1,16 @@
 import request from "supertest";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { app } from "../../src/app.ts";
 import { container } from "../../src/cosmos.ts";
 import { queryResult, type FakeContainer } from "../helpers/fakeCosmos.ts";
-
-vi.mock("../../src/cosmos.ts", async () => {
-  const { createFakeContainer } = await import("../helpers/fakeCosmos.ts");
-  return { container: createFakeContainer(), verifyCosmosConnection: vi.fn() };
-});
 
 const fake = container as unknown as FakeContainer;
 
 const validSkill = { id: "react", name: "React", group: "Front end", x: 300, y: 150, connectsTo: ["C#"] };
 
 beforeEach(() => {
-  vi.clearAllMocks();
   fake.items.create.mockImplementation(async (item: unknown) => ({ resource: item }));
+  fake.itemMock.read.mockResolvedValue({ resource: validSkill });
   fake.itemMock.replace.mockImplementation(async (item: unknown) => ({ resource: item }));
 });
 

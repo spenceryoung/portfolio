@@ -1,20 +1,14 @@
 import request from "supertest";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { app } from "../../src/app.ts";
 import { container } from "../../src/cosmos.ts";
 import { queryResult, type FakeContainer } from "../helpers/fakeCosmos.ts";
-
-vi.mock("../../src/cosmos.ts", async () => {
-  const { createFakeContainer } = await import("../helpers/fakeCosmos.ts");
-  return { container: createFakeContainer(), verifyCosmosConnection: vi.fn() };
-});
 
 const fake = container as unknown as FakeContainer;
 
 const validRole = { id: "new-role", title: "Developer", organization: "Acme", location: "Remote", remote: true, start: "2020", end: "Present", highlights: ["Built things."], tech: ["Node"] };
 
 beforeEach(() => {
-  vi.clearAllMocks();
   fake.items.query.mockReturnValue(queryResult([3]));
   fake.items.create.mockImplementation(async (item: unknown) => ({ resource: item }));
 });

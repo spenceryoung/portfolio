@@ -1,14 +1,9 @@
 import { ErrorResponse } from "@azure/cosmos";
 import request from "supertest";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { app } from "../../src/app.ts";
 import { container } from "../../src/cosmos.ts";
 import { queryResult, type FakeContainer } from "../helpers/fakeCosmos.ts";
-
-vi.mock("../../src/cosmos.ts", async () => {
-  const { createFakeContainer } = await import("../helpers/fakeCosmos.ts");
-  return { container: createFakeContainer(), verifyCosmosConnection: vi.fn() };
-});
 
 const fake = container as unknown as FakeContainer;
 
@@ -19,10 +14,6 @@ const validInput = { slug: "new-project", title: "New Project", summary: "A test
 function cosmosError(code: number) {
   return Object.assign(new ErrorResponse(`Cosmos error ${code}`), { code: code });
 }
-
-beforeEach(() => {
-  vi.clearAllMocks();
-});
 
 describe("GET /api/projects", () => {
   it("returns the projects from Cosmos", async () => {
