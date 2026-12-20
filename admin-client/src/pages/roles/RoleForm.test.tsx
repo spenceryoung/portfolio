@@ -24,7 +24,7 @@ const projects: Project[] = [
   { id: "change-management", slug: "change-management", title: "Change Management", summary: "Summary.", role: "Developer", tech: ["C#"], confidential: false, order: 2 }
 ];
 
-const storedRole: Role = { id: "dragon-dev", title: "Junior Developer", organization: "Dragon Dev", location: "Boulder, CO", start: "2014", end: "2015", highlights: ["Built intake forms.", "Worked on a scheduling app."], tech: ["VB.NET"], projectSlugs: ["feature-flags"], order: 3 };
+const storedRole: Role = { id: "test-job", title: "Junior Developer", organization: "Test Job", location: "Boulder, CO", start: "2014", end: "2015", highlights: ["Built intake forms.", "Worked on a scheduling app."], tech: ["VB.NET"], projectSlugs: ["feature-flags"], order: 3 };
 
 function renderForm(path: string) {
   render(
@@ -87,7 +87,7 @@ describe("RoleForm: creating", () => {
     await user.type(screen.getByLabelText("Id"), "Bad Id");
     await user.click(screen.getByRole("button", { name: "Save" }));
 
-    expect(await screen.findByText("Use lowercase letters, numbers and hyphens, like dragon-dev")).toBeInTheDocument();
+    expect(await screen.findByText("Use lowercase letters, numbers and hyphens, like test-job")).toBeInTheDocument();
     expect(createRole).not.toHaveBeenCalled();
   });
 
@@ -124,7 +124,7 @@ describe("RoleForm: editing", () => {
   it("loads a role with no remote field as not remote, and keeps its values", async () => {
     vi.mocked(getProjects).mockResolvedValue(projects);
     vi.mocked(getRole).mockResolvedValue(storedRole);
-    renderForm("/roles/dragon-dev");
+    renderForm("/roles/test-job");
 
     expect(await screen.findByLabelText("Title")).toHaveValue("Junior Developer");
     expect(screen.getByLabelText("Id")).toBeDisabled();
@@ -138,12 +138,12 @@ describe("RoleForm: editing", () => {
     vi.mocked(getProjects).mockResolvedValue(projects);
     vi.mocked(getRole).mockResolvedValue(storedRole);
     vi.mocked(updateRole).mockResolvedValue(storedRole);
-    renderForm("/roles/dragon-dev");
+    renderForm("/roles/test-job");
 
     await user.click(await screen.findByLabelText("Feature Flags"));
     await user.click(screen.getByRole("button", { name: "Save" }));
 
-    expect(updateRole).toHaveBeenCalledWith("dragon-dev", expect.objectContaining({ remote: false, projectSlugs: null, highlights: ["Built intake forms.", "Worked on a scheduling app."] }));
+    expect(updateRole).toHaveBeenCalledWith("test-job", expect.objectContaining({ remote: false, projectSlugs: null, highlights: ["Built intake forms.", "Worked on a scheduling app."] }));
   });
 
   it("shows only the error when the role can't be loaded", async () => {

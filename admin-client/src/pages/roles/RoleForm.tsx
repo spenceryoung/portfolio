@@ -142,7 +142,7 @@ export default function RoleForm() {
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
         <Field label="Id" error={fieldError("id")}>
-          <input className={inputClass} {...register("id", { required: "Id is required", pattern: { value: slugPattern, message: "Use lowercase letters, numbers and hyphens, like dragon-dev" } })} disabled={!isNew} placeholder="dragon-dev" />
+          <input className={inputClass} {...register("id", { required: "Id is required", pattern: { value: slugPattern, message: "Use lowercase letters, numbers and hyphens, like test-job" } })} disabled={!isNew} placeholder="test-job" />
         </Field>
 
         <div className="grid gap-5 sm:grid-cols-2">
