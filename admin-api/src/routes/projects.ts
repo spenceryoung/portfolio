@@ -2,8 +2,12 @@ import { ErrorResponse } from "@azure/cosmos";
 import { Router } from "express";
 import { container } from "../cosmos.ts";
 import { projectSchema, type ProjectItem } from "../schemas/project.ts";
+import { z } from "zod";
+import { getNextOrder, reorderItems } from "../data/reorder.ts";
+import { slugSchema } from "../schemas/shared.ts";
 
 const partitionKey = "project";
+const orderSchema = z.array(slugSchema).min(1);
 
 export const projectsRouter = Router();
 
@@ -37,7 +41,7 @@ projectsRouter.post("/", async (req, res) => {
     return;
   }
 
-  const item: ProjectItem = { ...result.data, id: result.data.slug, type: partitionKey };
+  const item: ProjectItem = { ...result.data, id: result.data.slug, type: partitionKey, order: await getNextOrder(partitionKey) };
 
   try {
     const { resource } = await container.items.create(item);
@@ -50,6 +54,24 @@ projectsRouter.post("/", async (req, res) => {
 
     throw error;
   }
+});
+
+projectsRouter.put("/order", async (req, res) => {
+  const result = orderSchema.safeParse(req.body);
+
+  if (!result.success) {
+    res.status(400).json({ error: "Send the project slugs as an array, in the new order" });
+    return;
+  }
+
+  const saved = await reorderItems(partitionKey, result.data);
+
+  if (!saved) {
+    res.status(409).json({ error: "The project list has changed since it was loaded. Reload the page and try again." });
+    return;
+  }
+
+  res.status(204).end();
 });
 
 projectsRouter.put("/:slug", async (req, res) => {
@@ -65,7 +87,14 @@ projectsRouter.put("/:slug", async (req, res) => {
     return;
   }
 
-  const item: ProjectItem = { ...result.data, id: result.data.slug, type: partitionKey };
+  const { resource: existing } = await container.item(req.params.slug, partitionKey).read<ProjectItem>();
+
+  if (!existing) {
+    res.status(404).json({ error: `Project "${req.params.slug}" not found` });
+    return;
+  }
+
+  const item: ProjectItem = { ...result.data, id: result.data.slug, type: partitionKey, order: existing.order };
 
   try {
     const { resource } = await container.item(item.id, partitionKey).replace(item);

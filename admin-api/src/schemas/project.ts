@@ -22,10 +22,9 @@ export const projectSchema = z.object({
   liveUrl: z.url().nullish(),
   repoUrl: z.url().nullish(),
   confidential: z.boolean().default(false),
-  caseStudy: caseStudySchema.nullish(),
-  order: z.number().int().nonnegative()
+  caseStudy: caseStudySchema.nullish()
 });
 
 export type ProjectInput = z.infer<typeof projectSchema>;
 
-export type ProjectItem = ProjectInput & { id: string; type: "project" };
+export type ProjectItem = ProjectInput & { id: string; type: "project"; order: number };

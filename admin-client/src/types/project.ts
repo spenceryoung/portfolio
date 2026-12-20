@@ -24,4 +24,4 @@ export type Project = {
   order: number;
 };
 
-export type ProjectInput = Omit<Project, "id">;
+export type ProjectInput = Omit<Project, "id" | "order">;

@@ -11,3 +11,5 @@ export type Role = {
   projectSlugs?: string[] | null;
   order: number;
 };
+
+export type RoleInput = Omit<Role, "order">;

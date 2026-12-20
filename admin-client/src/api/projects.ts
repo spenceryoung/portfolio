@@ -20,3 +20,7 @@ export function updateProject(slug: string, project: ProjectInput) {
 export function deleteProject(slug: string) {
   return request<void>(`/projects/${encodeURIComponent(slug)}`, { method: "DELETE" });
 }
+
+export function saveProjectOrder(slugs: string[]) {
+  return request<void>("/projects/order", { method: "PUT", body: JSON.stringify(slugs) });
+}

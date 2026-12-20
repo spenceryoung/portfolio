@@ -17,10 +17,9 @@ type FormValues = {
   liveUrl: string;
   repoUrl: string;
   confidential: boolean;
-  order: string;
 };
 
-const emptyForm: FormValues = { slug: "", title: "", summary: "", role: "", tech: "", liveUrl: "", repoUrl: "", confidential: false, order: "" };
+const emptyForm: FormValues = { slug: "", title: "", summary: "", role: "", tech: "", liveUrl: "", repoUrl: "", confidential: false };
 const emptyCaseStudy: CaseStudy = { problem: "", role: "", built: [{ title: "", description: "" }], result: "" };
 
 export default function ProjectForm() {
@@ -51,8 +50,7 @@ export default function ProjectForm() {
           tech: project.tech.join(", "),
           liveUrl: project.liveUrl ?? "",
           repoUrl: project.repoUrl ?? "",
-          confidential: project.confidential,
-          order: String(project.order)
+          confidential: project.confidential
         });
         setCaseStudy(project.caseStudy ?? null);
       })
@@ -83,8 +81,7 @@ export default function ProjectForm() {
       liveUrl: values.liveUrl.trim() || null,
       repoUrl: values.repoUrl.trim() || null,
       confidential: values.confidential,
-      caseStudy: caseStudy,
-      order: Number(values.order)
+      caseStudy: caseStudy
     };
 
     try {
@@ -149,10 +146,6 @@ export default function ProjectForm() {
             <input className={inputClass} type="url" value={values.repoUrl} onChange={e => updateField("repoUrl", e.target.value)} />
           </Field>
         </div>
-
-        <Field label="Order" error={errorFor("order")}>
-          <input className={inputClass} type="number" min={0} step={1} value={values.order} onChange={e => updateField("order", e.target.value)} required />
-        </Field>
 
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={values.confidential} onChange={e => updateField("confidential", e.target.checked)} />

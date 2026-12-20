@@ -2,8 +2,12 @@ import { ErrorResponse } from "@azure/cosmos";
 import { Router } from "express";
 import { container } from "../cosmos.ts";
 import { roleSchema, type RoleItem } from "../schemas/role.ts";
+import { z } from "zod";
+import { getNextOrder, reorderItems } from "../data/reorder.ts";
+import { slugSchema } from "../schemas/shared.ts";
 
 const partitionKey = "role";
+const orderSchema = z.array(slugSchema).min(1);
 
 export const rolesRouter = Router();
 
@@ -37,7 +41,7 @@ rolesRouter.post("/", async (req, res) => {
     return;
   }
 
-  const item: RoleItem = { ...result.data, type: partitionKey };
+  const item: RoleItem = { ...result.data, type: partitionKey, order: await getNextOrder(partitionKey) };
 
   try {
     const { resource } = await container.items.create(item);
@@ -50,6 +54,24 @@ rolesRouter.post("/", async (req, res) => {
 
     throw error;
   }
+});
+
+rolesRouter.put("/order", async (req, res) => {
+  const result = orderSchema.safeParse(req.body);
+
+  if (!result.success) {
+    res.status(400).json({ error: "Send the role ids as an array, in the new order" });
+    return;
+  }
+
+  const saved = await reorderItems(partitionKey, result.data);
+
+  if (!saved) {
+    res.status(409).json({ error: "The experience list has changed since it was loaded. Reload the page and try again." });
+    return;
+  }
+
+  res.status(204).end();
 });
 
 rolesRouter.put("/:id", async (req, res) => {
@@ -65,7 +87,14 @@ rolesRouter.put("/:id", async (req, res) => {
     return;
   }
 
-  const item: RoleItem = { ...result.data, type: partitionKey };
+  const { resource: existing } = await container.item(req.params.id, partitionKey).read<RoleItem>();
+
+  if (!existing) {
+    res.status(404).json({ error: `Role "${req.params.id}" not found` });
+    return;
+  }
+
+  const item: RoleItem = { ...result.data, type: partitionKey, order: existing.order };
 
   try {
     const { resource } = await container.item(item.id, partitionKey).replace(item);

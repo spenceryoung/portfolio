@@ -6,8 +6,8 @@ import { createRole, getRole, updateRole } from "../../api/roles";
 import Field from "../../components/Field";
 import { inputClass } from "../../components/formStyles";
 import type { Project } from "../../types/project";
-import type { Role } from "../../types/role";
 import LoadError from "../../components/LoadError";
+import type { RoleInput } from "../../types/role";
 
 type FormValues = {
   id: string;
@@ -20,10 +20,9 @@ type FormValues = {
   highlights: string;
   tech: string;
   projectSlugs: string[];
-  order: string;
 };
 
-const emptyForm: FormValues = { id: "", title: "", organization: "", location: "", remote: false, start: "", end: "", highlights: "", tech: "", projectSlugs: [], order: "" };
+const emptyForm: FormValues = { id: "", title: "", organization: "", location: "", remote: false, start: "", end: "", highlights: "", tech: "", projectSlugs: [] };
 
 export default function RoleForm() {
   const { id } = useParams();
@@ -61,8 +60,7 @@ export default function RoleForm() {
           end: role.end,
           highlights: role.highlights.join("\n"),
           tech: role.tech.join(", "),
-          projectSlugs: role.projectSlugs ?? [],
-          order: String(role.order)
+          projectSlugs: role.projectSlugs ?? []
         });
       })
       .catch((err: Error) => setLoadError(err.message))
@@ -87,7 +85,7 @@ export default function RoleForm() {
     setError(null);
     setFieldErrors([]);
 
-    const role: Role = {
+    const role: RoleInput = {
       id: values.id.trim(),
       title: values.title.trim(),
       organization: values.organization.trim(),
@@ -97,8 +95,7 @@ export default function RoleForm() {
       end: values.end.trim(),
       highlights: values.highlights.split("\n").map(h => h.trim()).filter(h => h.length > 0),
       tech: values.tech.split(",").map(t => t.trim()).filter(t => t.length > 0),
-      projectSlugs: values.projectSlugs.length > 0 ? values.projectSlugs : null,
-      order: Number(values.order)
+      projectSlugs: values.projectSlugs.length > 0 ? values.projectSlugs : null
     };
 
     try {
@@ -189,10 +186,6 @@ export default function RoleForm() {
 
           {errorFor("projectSlugs") && <p className="mt-2 text-sm text-red-400">{errorFor("projectSlugs")}</p>}
         </fieldset>
-
-        <Field label="Order" error={errorFor("order")}>
-          <input className={inputClass} type="number" min={0} step={1} value={values.order} onChange={e => updateField("order", e.target.value)} required />
-        </Field>
 
         {error && <p className="mb-6 rounded border border-red-900 bg-red-950 p-3 text-red-300">{error}</p>}
 

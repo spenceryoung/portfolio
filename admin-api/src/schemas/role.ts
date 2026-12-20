@@ -12,9 +12,8 @@ export const roleSchema = z.object({
   highlights: z.array(z.string().min(1)),
   tech: z.array(z.string().min(1)),
   projectSlugs: z.array(slugSchema).nullish(),
-  order: z.number().int().nonnegative()
 }).refine(role => role.end === "Present" || Number(role.end) >= Number(role.start), { message: "End can't be before start", path: ["end"] });
 
 export type RoleInput = z.infer<typeof roleSchema>;
 
-export type RoleItem = RoleInput & { type: "role" };
+export type RoleItem = RoleInput & { type: "role"; order: number };
