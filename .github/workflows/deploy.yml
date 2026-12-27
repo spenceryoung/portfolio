@@ -45,6 +45,12 @@ jobs:
           VITE_API_URL: ${{ vars.VITE_API_URL }}
       - name: Copy index.html to 404.html for client-side routing
         run: cp dist/index.html dist/404.html
+      # Pages serves /about from about.html with a 200. Keep in sync with the static routes in App.tsx.
+      - name: Copy index.html for each static route
+        run: |
+          for route in about projects experience weather; do
+            cp dist/index.html "dist/$route.html"
+          done
       - name: Configure Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact
