@@ -9,7 +9,7 @@ const links = [
 const statusStyles: Record<ApiStatus, { dot: string; label: string }> = {
   checking: { dot: "bg-zinc-500 animate-pulse", label: "Checking API..." },
   online: { dot: "bg-emerald-400", label: "API online" },
-  offline: { dot: "bg-red-400", label: "API offline" }
+  offline: { dot: "bg-red-400", label: "API unreachable" }
 };
 
 export default function Footer() {

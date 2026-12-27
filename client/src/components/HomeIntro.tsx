@@ -112,7 +112,7 @@ export default function HomeIntro() {
 
       {/* Intro text */}
       <div className="absolute inset-x-0 top-0 max-w-xl p-6 sm:p-12">
-        <p className="font-mono text-md text-sky-400">Hi, I'm</p>
+        <p className="font-mono text-base text-sky-400">Hi, I'm</p>
         <h1 className="mt-2 text-4xl font-bold sm:text-6xl">Spencer Young</h1>
         <p className="mt-4 text-lg text-zinc-400">
           Full stack software engineer with 10+ years experience building reliable .NET back ends and clean, fast front ends.

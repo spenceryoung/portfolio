@@ -19,7 +19,7 @@ export default function Experience() {
   const { data: roles, loading, slow, error } = useApi<Role[]>("/api/experience");
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div>
       <header>
         <h1 className="mt-2 text-4xl font-bold">The trail so far</h1>
         <p className="mt-4 text-zinc-400">More than 10 years of building software, most recently as a remote engineer and team lead.</p>
@@ -38,7 +38,7 @@ export default function Experience() {
       {roles && (
         <ol className="relative mt-12">
           {/* The dashed trail line behind the markers */}
-          <div className="absolute bottom-0 left-[19px] top-2 border-l-2 border-dashed border-zinc-700" aria-hidden="true" />
+          <div className="absolute bottom-0 left-4.75 top-2 border-l-2 border-dashed border-zinc-700" aria-hidden="true" />
 
           {/* Summit: what's next */}
           <li className="relative flex gap-6 pb-12">

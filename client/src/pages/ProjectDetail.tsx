@@ -21,7 +21,7 @@ export default function ProjectDetail() {
   
   if (loading) {
     return (
-      <div className="mx-auto max-w-3xl">
+      <div>
         {slow && (
           <div className="mb-6">
             <WakingNotice />
@@ -37,13 +37,13 @@ export default function ProjectDetail() {
   }
 
   if (error || !project) {
-    return <p className="mx-auto max-w-3xl text-zinc-400">Couldn't load this project right now. Please try again in a moment.</p>;
+    return <p className="text-zinc-400">Couldn't load this project right now. Please try again in a moment.</p>;
   }
 
   const { caseStudy } = project;
 
   return (
-    <article className="mx-auto max-w-3xl">
+    <article>
       <Link to="/projects" className="text-sm text-zinc-400 transition-colors hover:text-zinc-100">
         ← All projects
       </Link>
