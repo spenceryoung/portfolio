@@ -82,11 +82,11 @@ export default function ProjectDetail() {
       {caseStudy ? (
         <>
           <Section title="The problem">
-            <p>{caseStudy.problem}</p>
+            <p className="whitespace-pre-line">{caseStudy.problem}</p>
           </Section>
 
           <Section title="My role">
-            <p>{caseStudy.role}</p>
+            <p className="whitespace-pre-line">{caseStudy.role}</p>
           </Section>
 
           <Section title="What was built">
@@ -94,19 +94,19 @@ export default function ProjectDetail() {
               {caseStudy.built.map((item) => (
                 <div key={item.title} className="rounded-xl bg-zinc-950 p-5">
                   <h3 className="font-semibold text-zinc-100">{item.title}</h3>
-                  <p className="mt-2 text-base text-zinc-400">{item.description}</p>
+                  <p className="whitespace-pre-line mt-2 text-base text-zinc-400">{item.description}</p>
                 </div>
               ))}
             </div>
           </Section>
 
           <Section title="The result">
-            <p>{caseStudy.result}</p>
+            <p className="whitespace-pre-line">{caseStudy.result}</p>
           </Section>
         </>
       ) : (
         <Section title="Overview">
-          <p>{project.summary}</p>
+          <p className="whitespace-pre-line">{project.summary}</p>
         </Section>
       )}
     </article>
