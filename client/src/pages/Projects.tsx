@@ -12,7 +12,7 @@ export default function Projects() {
 
   return (
     <>
-      <header className="max-w-2xl">
+      <header>
         <h1 className="mt-2 text-4xl font-bold">Projects</h1>
         <p className="mt-4 text-zinc-400">Much of my professional work lives behind company logins, so some of these are written up as case studies instead of linked.</p>
       </header>
