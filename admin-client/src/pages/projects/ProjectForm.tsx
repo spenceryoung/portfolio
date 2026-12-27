@@ -151,7 +151,7 @@ export default function ProjectForm() {
           </Field>
 
           <Field label="Summary" error={fieldError("summary")}>
-            <textarea className={inputClass} rows={3} {...register("summary", { required: "Summary is required" })} />
+            <textarea className={inputClass} rows={4} {...register("summary", { required: "Summary is required" })} />
           </Field>
 
           <Field label="Role" error={fieldError("role")}>

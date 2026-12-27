@@ -12,4 +12,15 @@
   button:not(:disabled) {
     cursor: pointer;
   }
+
+  /* Grow with content */
+  textarea {
+    --rows: 3;
+    field-sizing: content;
+    min-height: calc(var(--rows) * 1lh + 1rem + 2px);
+  }
+
+  textarea[rows="6"] {
+    --rows: 6;
+  }
 }

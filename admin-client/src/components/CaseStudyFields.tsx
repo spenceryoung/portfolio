@@ -27,7 +27,7 @@ export default function CaseStudyFields({ errorFor }: CaseStudyFieldsProps) {
       </Field>
 
       <Field label="Role on this project" error={errors.caseStudy?.role?.message ?? errorFor("caseStudy.role")}>
-        <textarea className={inputClass} rows={3} {...register("caseStudy.role", { validate: requiredIfIncluded("Role on this project") })} />
+        <textarea className={inputClass} rows={4} {...register("caseStudy.role", { validate: requiredIfIncluded("Role on this project") })} />
       </Field>
 
       <div>
@@ -41,7 +41,7 @@ export default function CaseStudyFields({ errorFor }: CaseStudyFieldsProps) {
               </Field>
 
               <Field label="Item description" error={errors.caseStudy?.built?.[index]?.description?.message ?? errorFor(`caseStudy.built.${index}.description`)}>
-                <textarea className={inputClass} rows={3} {...register(`caseStudy.built.${index}.description`, { validate: requiredIfIncluded("Item description") })} />
+                <textarea className={inputClass} rows={4} {...register(`caseStudy.built.${index}.description`, { validate: requiredIfIncluded("Item description") })} />
               </Field>
 
               <button type="button" onClick={() => remove(index)} className="text-sm text-red-400 hover:text-red-300">Remove item</button>

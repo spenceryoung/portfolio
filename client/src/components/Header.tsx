@@ -4,8 +4,7 @@ import { Link, NavLink, useLocation } from "react-router";
 const navLinks = [
 	{ label: "About", to: "/about" },
 	{ label: "Projects", to: "/projects" },
-	{ label: "Experience", to: "/experience" },
-	{ label: "Contact", to: "/contact" },
+	{ label: "Experience", to: "/experience" }
 ];
 
 function desktopLinkClass({ isActive }: { isActive: boolean }) {
