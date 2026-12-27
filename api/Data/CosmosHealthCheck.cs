@@ -12,7 +12,7 @@ public class CosmosHealthCheck(Container container) : IHealthCheck
 			await container.ReadContainerAsync(cancellationToken: cancellationToken);
 			return HealthCheckResult.Healthy("Cosmos DB is reachable.");
 		}
-		catch (Exception ex)
+		catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
 		{
 			return HealthCheckResult.Unhealthy("Cosmos DB is unreachable.", ex);
 		}
