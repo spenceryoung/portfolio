@@ -50,8 +50,18 @@ function joinWrappedLines(text: string) {
   return text.replace(/(?<!\n)\n(?!\n|[-*] )/g, " ");
 }
 
+function AlertSkeleton() {
+  return (
+    <div className="rounded-xl border-l-4 border-zinc-800 bg-zinc-950 p-5 motion-safe:animate-pulse" aria-hidden="true">
+      <div className="h-5 w-48 rounded bg-zinc-800" />
+      <div className="mt-3 h-4 w-64 max-w-full rounded bg-zinc-800" />
+      <div className="mt-4 h-4 w-40 rounded bg-zinc-800" />
+    </div>
+  );
+}
+
 export default function WeatherAlerts() {
-  const { alerts, lastChecked, failed } = useWeatherAlerts();
+  const { alerts, lastChecked, loading, failed } = useWeatherAlerts();
 
   return (
     <section>
@@ -61,9 +71,22 @@ export default function WeatherAlerts() {
         </p>
       )}
 
+      {loading && (
+        <div role="status">
+          <span className="sr-only">Checking for alerts...</span>
+          <div className="mt-4 h-5 w-64 rounded bg-zinc-800 motion-safe:animate-pulse" aria-hidden="true" />
+
+          <div className="mt-6 grid gap-4">
+            {[1, 2, 3].map((n) => (
+              <AlertSkeleton key={n} />
+            ))}
+          </div>
+        </div>
+      )}
+
       {!alerts && !failed && <p className="mt-6 text-zinc-400">Checking for alerts...</p>}
 
-      {lastChecked && <p className="mt-4 text-sm text-zinc-500">Last checked {timeFormat.format(lastChecked)}</p>}
+      {lastChecked && <p className="mt-4 text-sm text-zinc-500">*Last checked {timeFormat.format(lastChecked)}</p>}
 
       {alerts?.length === 0 && !failed && (
         <div className="mt-6">

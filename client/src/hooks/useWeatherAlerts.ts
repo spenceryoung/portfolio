@@ -10,14 +10,17 @@ export function useWeatherAlerts() {
   const [lastChecked, setLastChecked] = useState<Date | null>(null);
   const [failed, setFailed] = useState(false);
 
+  // Only true before the first request finishes. Refreshes keep showing the current alerts.
+  const loading = alerts === null && !failed;
+
   useEffect(() => {
     const controller = new AbortController();
-    let loading = false;
+    let requestInProgress = false;
 
     async function load() {
       // Only one request at a time, so an older response can't replace a newer one
-      if (loading) return;
-      loading = true;
+      if (requestInProgress) return;
+      requestInProgress = true;
 
       try {
         const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(requestTimeout)]);
@@ -31,7 +34,7 @@ export function useWeatherAlerts() {
           setFailed(true);
         }
       } finally {
-        loading = false;
+        requestInProgress = false;
       }
     }
 
@@ -51,5 +54,5 @@ export function useWeatherAlerts() {
     };
   }, []);
 
-  return { alerts, lastChecked, failed };
+  return { alerts, lastChecked, failed, loading };
 }

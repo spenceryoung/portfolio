@@ -40,7 +40,7 @@ const dune = "M690 400 C770 378 820 340 880 322 C930 306 970 302 1000 304 L1000 
 
 export default function NoAlerts() {
   return (
-    <div className="relative h-80 overflow-hidden rounded-2xl bg-zinc-950">
+    <div className="relative h-96 overflow-hidden rounded-2xl bg-zinc-950">
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1000 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
         <defs>
           <linearGradient id="beach-sky" x1="0" y1="0" x2="0" y2="1">

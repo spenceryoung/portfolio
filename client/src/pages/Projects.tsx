@@ -4,7 +4,35 @@ import type { Project } from "../types/project";
 import WakingNotice from "../components/WakingNotice";
 
 function ProjectCardSkeleton() {
-  return <div className="h-72 animate-pulse rounded-2xl bg-zinc-950" />;
+  return (
+    <div className="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-950 p-6 motion-safe:animate-pulse" aria-hidden="true">
+      {/* Title and role */}
+      <div className="h-6 w-40 rounded bg-zinc-800" />
+      <div className="mt-3 h-3 w-24 rounded bg-zinc-800" />
+
+      {/* Summary */}
+      <div className="mt-5 flex-1 space-y-3">
+        <div className="h-4 rounded bg-zinc-800" />
+        <div className="h-4 rounded bg-zinc-800" />
+        <div className="h-4 rounded bg-zinc-800" />
+        <div className="h-4 w-2/3 rounded bg-zinc-800" />
+      </div>
+
+      {/* Tech tags */}
+      <div className="mt-6 flex flex-wrap gap-2">
+        <div className="h-6 w-16 rounded-full bg-zinc-800" />
+        <div className="h-6 w-24 rounded-full bg-zinc-800" />
+        <div className="h-6 w-20 rounded-full bg-zinc-800" />
+        <div className="h-6 w-14 rounded-full bg-zinc-800" />
+      </div>
+
+      {/* Links */}
+      <div className="mt-6 flex gap-4">
+        <div className="h-4 w-16 rounded bg-zinc-800" />
+        <div className="h-4 w-14 rounded bg-zinc-800" />
+      </div>
+    </div>
+  );
 }
 
 export default function Projects() {
