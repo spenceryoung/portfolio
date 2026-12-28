@@ -4,6 +4,20 @@ import type { Skill } from "../types/skill";
 import WakingNotice from "../components/WakingNotice";
 
 const strengths = ["Attention to detail", "Optimization", "Problem solving"];
+const lines = "M90 110 L190 70 L250 165 L140 230 L90 110 M250 165 L365 105 L480 75 L520 190 L400 235 L250 165 M400 235 L450 340 M140 230 L160 340 L290 310 L400 235";
+const stars = [
+  { x: 90, y: 110 },
+  { x: 190, y: 70 },
+  { x: 250, y: 165 },
+  { x: 140, y: 230 },
+  { x: 365, y: 105 },
+  { x: 480, y: 75 },
+  { x: 520, y: 190 },
+  { x: 400, y: 235 },
+  { x: 290, y: 310 },
+  { x: 160, y: 340 },
+  { x: 450, y: 340 }
+];
 
 export default function About() {
   const { data: skills, loading, slow, error } = useApi<Skill[]>("/api/skills");
@@ -37,9 +51,7 @@ export default function About() {
           </div>
         )}
         <div className="mt-4">
-          {loading && (
-            <div className="aspect-600/421 animate-pulse rounded-2xl bg-zinc-950" />
-          )}
+          {loading &&  <ConstellationSkeleton />}
           {error && (
             <p className="rounded-xl border border-red-400/30 bg-red-400/5 p-6 text-zinc-300">Couldn't load skills right now. Please try again in a moment.</p>
           )}
@@ -48,6 +60,19 @@ export default function About() {
           )}
         </div>
       </section>
+    </div>
+  );
+}
+
+function ConstellationSkeleton() {
+  return (
+    <div className="aspect-600/421 rounded-2xl bg-zinc-950" aria-hidden="true">
+      <svg className="h-full w-full motion-safe:animate-pulse" viewBox="0 0 600 421">
+        <path d={lines} fill="none" strokeWidth="1.5" className="stroke-zinc-800" />
+        {stars.map((star) => (
+          <circle key={`${star.x}-${star.y}`} cx={star.x} cy={star.y} r="6" className="fill-zinc-700" />
+        ))}
+      </svg>
     </div>
   );
 }

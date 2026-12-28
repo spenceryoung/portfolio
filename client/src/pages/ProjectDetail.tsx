@@ -6,15 +6,6 @@ import type { Project } from "../types/project";
 import NotFound from "./NotFound";
 import WakingNotice from "../components/WakingNotice";
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="mt-12">
-      <h2 className="font-mono text-sm uppercase tracking-wider text-sky-400">{title}</h2>
-      <div className="mt-3 text-lg leading-relaxed text-zinc-300">{children}</div>
-    </section>
-  );
-}
-
 export default function ProjectDetail() {
   const { slug } = useParams();
   const { data: project, loading, slow, error } = useApi<Project>(`/api/projects/${slug}`);
@@ -27,7 +18,7 @@ export default function ProjectDetail() {
             <WakingNotice />
           </div>
         )}
-        <div className="h-96 animate-pulse rounded-2xl bg-zinc-950" />
+        <CaseStudySkeleton />
       </div>
     );
   }
@@ -110,5 +101,60 @@ export default function ProjectDetail() {
         </Section>
       )}
     </article>
+  );
+}
+
+function CaseStudySkeleton() {
+  return (
+    <div className="rounded-2xl bg-zinc-950 p-6 motion-safe:animate-pulse sm:p-8" aria-hidden="true">
+      {/* Title and role */}
+      <div className="h-8 w-64 max-w-full rounded bg-zinc-800" />
+      <div className="mt-4 h-4 w-32 rounded bg-zinc-800" />
+
+      {/* Tech tags */}
+      <div className="mt-6 flex flex-wrap gap-2">
+        <div className="h-6 w-16 rounded-full bg-zinc-800" />
+        <div className="h-6 w-24 rounded-full bg-zinc-800" />
+        <div className="h-6 w-20 rounded-full bg-zinc-800" />
+        <div className="h-6 w-14 rounded-full bg-zinc-800" />
+      </div>
+
+      {/* Links */}
+      <div className="mt-6 flex gap-4">
+        <div className="h-4 w-16 rounded bg-zinc-800" />
+        <div className="h-4 w-14 rounded bg-zinc-800" />
+      </div>
+
+      {/* The problem */}
+      <div className="mt-12 h-6 w-36 rounded bg-zinc-800" />
+      <div className="mt-5 space-y-3">
+        <div className="h-4 rounded bg-zinc-800" />
+        <div className="h-4 w-11/12 rounded bg-zinc-800" />
+        <div className="h-4 w-2/3 rounded bg-zinc-800" />
+      </div>
+
+      {/* What was built */}
+      <div className="mt-12 h-6 w-40 rounded bg-zinc-800" />
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        {[1, 2].map((n) => (
+          <div key={n} className="rounded-xl border border-zinc-800 p-5">
+            <div className="h-5 w-32 rounded bg-zinc-800" />
+            <div className="mt-4 space-y-3">
+              <div className="h-4 rounded bg-zinc-800" />
+              <div className="h-4 w-3/4 rounded bg-zinc-800" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mt-12">
+      <h2 className="font-mono text-sm uppercase tracking-wider text-sky-400">{title}</h2>
+      <div className="mt-3 text-lg leading-relaxed text-zinc-300">{children}</div>
+    </section>
   );
 }

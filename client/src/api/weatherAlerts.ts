@@ -1,18 +1,6 @@
-const alertsUrl = "https://api.weather.gov/alerts/active?area=AL&status=actual";
+import type { WeatherAlert } from "../types/weatherAlert";
 
-export type WeatherAlert = {
-  id: string;
-  event: string;
-  severity: string;
-  urgency: string;
-  areaDesc: string;
-  senderName: string;
-  expires: string;
-  ends: string | null;
-  description: string;
-  instruction: string | null;
-  parameters: Record<string, string[] | undefined>;
-};
+const alertsUrl = "https://api.weather.gov/alerts/active?area=AL&status=actual";
 
 type AlertsResponse = {
   features: { properties: WeatherAlert }[];
@@ -21,6 +9,18 @@ type AlertsResponse = {
 const severityOrder = ["Extreme", "Severe", "Moderate", "Minor"];
 const urgencyOrder = ["Immediate", "Expected", "Future"];
 const damageThreatOrder = ["CATASTROPHIC", "DESTRUCTIVE", "CONSIDERABLE"];
+
+// Active National Weather Service alerts for all of Alabama, most serious first
+export async function getWeatherAlerts(signal?: AbortSignal): Promise<WeatherAlert[]> {
+  const response = await fetch(alertsUrl, { signal });
+
+  if (!response.ok) {
+    throw new Error(`Weather alerts request failed: ${response.status}`);
+  }
+
+  const data: AlertsResponse = await response.json();
+  return data.features.map((feature) => feature.properties).sort(compareAlerts);
+}
 
 // How damaging NWS expects the hazard to be. Most alerts don't have one.
 export function getDamageThreat({ parameters }: WeatherAlert) {
@@ -43,16 +43,4 @@ function compareAlerts(a: WeatherAlert, b: WeatherAlert) {
     || rank(severityOrder, a.severity) - rank(severityOrder, b.severity)
     || rank(urgencyOrder, a.urgency) - rank(urgencyOrder, b.urgency)
     || rank(damageThreatOrder, getDamageThreat(a)) - rank(damageThreatOrder, getDamageThreat(b));
-}
-
-// Active National Weather Service alerts for all of Alabama, most serious first
-export async function getWeatherAlerts(signal?: AbortSignal): Promise<WeatherAlert[]> {
-  const response = await fetch(alertsUrl, { signal });
-
-  if (!response.ok) {
-    throw new Error(`Weather alerts request failed: ${response.status}`);
-  }
-
-  const data: AlertsResponse = await response.json();
-  return data.features.map((feature) => feature.properties).sort(compareAlerts);
 }

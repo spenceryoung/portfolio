@@ -8,14 +8,6 @@ const navLinks = [
   { label: "AL Weather", to: "/weather" }
 ];
 
-function desktopLinkClass({ isActive }: { isActive: boolean }) {
-  return `text-sm font-medium transition-colors hover:text-zinc-100 ${isActive ? "text-sky-400" : "text-zinc-400"}`;
-}
-
-function mobileLinkClass({ isActive }: { isActive: boolean }) {
-  return `text-3xl font-semibold transition-colors hover:text-zinc-100 ${isActive ? "text-sky-400" : "text-zinc-300"}`;
-}
-
 export default function Header() {
   const { pathname } = useLocation();
   const [openPath, setOpenPath] = useState<string | null>(null);
@@ -101,4 +93,12 @@ export default function Header() {
       )}
     </>
   );
+}
+
+function desktopLinkClass({ isActive }: { isActive: boolean }) {
+  return `text-sm font-medium transition-colors hover:text-zinc-100 ${isActive ? "text-sky-400" : "text-zinc-400"}`;
+}
+
+function mobileLinkClass({ isActive }: { isActive: boolean }) {
+  return `text-3xl font-semibold transition-colors hover:text-zinc-100 ${isActive ? "text-sky-400" : "text-zinc-300"}`;
 }

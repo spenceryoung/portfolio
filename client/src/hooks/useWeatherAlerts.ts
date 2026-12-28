@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { getWeatherAlerts, type WeatherAlert } from "../api/weatherAlerts";
+import type { WeatherAlert } from "../types/weatherAlert";
+import { getWeatherAlerts } from "../api/weatherAlerts";
 
 const refreshInterval = 2 * 60 * 1000;
 const requestTimeout = 15 * 1000;

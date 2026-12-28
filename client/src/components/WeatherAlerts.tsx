@@ -1,5 +1,6 @@
 import { useWeatherAlerts } from "../hooks/useWeatherAlerts";
-import { getDamageThreat, type WeatherAlert } from "../api/weatherAlerts";
+import type { WeatherAlert } from "../types/weatherAlert";
+import { getDamageThreat } from "../api/weatherAlerts";
 import NoAlerts from "./NoAlerts";
 import Radar from "./Radar";
 
@@ -31,34 +32,6 @@ const detectionLabels: Record<string, string> = {
   "RADAR AND GAUGE INDICATED": "indicated by radar and rain gauges",
   "POSSIBLE": "possible"
 };
-
-// For example: "Tornado indicated by radar". Empty when the alert has no detection info.
-function detectionText(alert: WeatherAlert) {
-  return hazards.flatMap(({ field, name }) => {
-    const label = detectionLabels[alert.parameters[field]?.[0] ?? ""];
-    return label ? [`${name} ${label}`] : [];
-  }).join(" · ");
-}
-
-// expires is when the message goes out of date, not when the hazard ends
-function timingText(alert: WeatherAlert) {
-  return alert.ends ? `Until ${timeFormat.format(new Date(alert.ends))}` : `Message expires ${timeFormat.format(new Date(alert.expires))}`;
-}
-
-// NWS text breaks lines mid-sentence. Join those, but keep blank lines and list items.
-function joinWrappedLines(text: string) {
-  return text.replace(/(?<!\n)\n(?!\n|[-*] )/g, " ");
-}
-
-function AlertSkeleton() {
-  return (
-    <div className="rounded-xl border-l-4 border-zinc-800 bg-zinc-950 p-5 motion-safe:animate-pulse" aria-hidden="true">
-      <div className="h-5 w-48 rounded bg-zinc-800" />
-      <div className="mt-3 h-4 w-64 max-w-full rounded bg-zinc-800" />
-      <div className="mt-4 h-4 w-40 rounded bg-zinc-800" />
-    </div>
-  );
-}
 
 export default function WeatherAlerts() {
   const { alerts, lastChecked, loading, failed } = useWeatherAlerts();
@@ -141,5 +114,33 @@ export default function WeatherAlerts() {
         </>
       )}
     </section>
+  );
+}
+
+// For example: "Tornado indicated by radar". Empty when the alert has no detection info.
+function detectionText(alert: WeatherAlert) {
+  return hazards.flatMap(({ field, name }) => {
+    const label = detectionLabels[alert.parameters[field]?.[0] ?? ""];
+    return label ? [`${name} ${label}`] : [];
+  }).join(" · ");
+}
+
+// expires is when the message goes out of date, not when the hazard ends
+function timingText(alert: WeatherAlert) {
+  return alert.ends ? `Until ${timeFormat.format(new Date(alert.ends))}` : `Message expires ${timeFormat.format(new Date(alert.expires))}`;
+}
+
+// NWS text breaks lines mid-sentence. Join those, but keep blank lines and list items.
+function joinWrappedLines(text: string) {
+  return text.replace(/(?<!\n)\n(?!\n|[-*] )/g, " ");
+}
+
+function AlertSkeleton() {
+  return (
+    <div className="rounded-xl border-l-4 border-zinc-800 bg-zinc-950 p-5 motion-safe:animate-pulse" aria-hidden="true">
+      <div className="h-5 w-48 rounded bg-zinc-800" />
+      <div className="mt-3 h-4 w-64 max-w-full rounded bg-zinc-800" />
+      <div className="mt-4 h-4 w-40 rounded bg-zinc-800" />
+    </div>
   );
 }
