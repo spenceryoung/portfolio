@@ -1,21 +1,26 @@
+import Moon from "./Moon";
+
 // Static scene data: created once, outside the component.
-const stars = Array.from({ length: 45 }, (_, i) => ({
+const stars = Array.from({ length: 110 }, (_, i) => ({
   id: i,
   x: Math.random() * 1000,
-  y: Math.random() * 150,
-  r: Math.random() * 0.8 + 0.5,
+  y: Math.random() * 235,
+  r: Math.random() * 0.9 + 0.4,
+  opacity: 0.4 + Math.random() * 0.6,
 }));
 
-// Horizontal streaks under the sun: its reflection on the water
-const sunGlints = Array.from({ length: 9 }, (_, i) => ({
+// Horizontal streaks under the moon: its reflection on the water
+const moonGlints = Array.from({ length: 9 }, (_, i) => ({
   id: i,
-  x: 700 + (i % 2 === 0 ? -1 : 1) * i * 1.5,
-  y: 257 + i * 8,
-  width: 50 + i * 7,
-  opacity: 0.75 - i * 0.06,
+  x: 740 + (i % 2 === 0 ? -1 : 1) * i * 1.5,
+  y: 257 + i * 7.5,
+  width: 26 + i * 6,
+  opacity: 0.75 - i * 0.055,
 }));
 
 const pilings = Array.from({ length: 13 }, (_, i) => 20 + i * 40);
+
+const pierLamps = [60, 180, 300, 420];
 
 // x and y are where each stalk meets the dune, and lean is how far the top bends over
 const seaOats = [
@@ -28,42 +33,35 @@ const seaOats = [
   { x: 958, y: 304, height: 78, lean: 20 },
 ];
 
-const pelicans = [
-  { x: 800, y: 150, scale: 1 },
-  { x: 842, y: 160, scale: 0.9 },
-  { x: 880, y: 172, scale: 0.8 },
-];
-
 const wetSand = "M0 338 C180 326 340 346 520 334 C700 322 840 336 1000 326 L1000 400 L0 400 Z";
 const drySand = "M0 356 C200 344 360 364 540 352 C660 346 740 350 800 344 C860 334 920 304 1000 302 L1000 400 L0 400 Z";
 const dune = "M690 400 C770 378 820 340 880 322 C930 306 970 302 1000 304 L1000 400 Z";
 
 export default function NoAlerts() {
   return (
-    <div className="relative h-96 overflow-hidden rounded-2xl bg-zinc-950">
+    <div className="relative h-96 overflow-hidden rounded-2xl bg-zinc-950 sm:h-120">
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1000 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
         <defs>
           <linearGradient id="beach-sky" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#09090b" />
-            <stop offset="55%" stopColor="#1e2742" />
-            <stop offset="100%" stopColor="#7a5568" />
+            <stop offset="60%" stopColor="#101a2e" />
+            <stop offset="100%" stopColor="#24344d" />
           </linearGradient>
           <linearGradient id="beach-water" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#4b4a66" />
-            <stop offset="100%" stopColor="#17303d" />
+            <stop offset="0%" stopColor="#1b2a40" />
+            <stop offset="100%" stopColor="#0d1723" />
           </linearGradient>
           <linearGradient id="beach-sand" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#8d7c72" />
-            <stop offset="100%" stopColor="#3f3836" />
+            <stop offset="0%" stopColor="#4a4d57" />
+            <stop offset="100%" stopColor="#1f2026" />
           </linearGradient>
           <linearGradient id="beach-dune" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#6b5d56" />
-            <stop offset="100%" stopColor="#292424" />
+            <stop offset="0%" stopColor="#3b3e48" />
+            <stop offset="100%" stopColor="#15161a" />
           </linearGradient>
-          <radialGradient id="beach-glow">
-            <stop offset="0%" stopColor="#fcd34d" stopOpacity="0.8" />
-            <stop offset="35%" stopColor="#fb923c" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#fb923c" stopOpacity="0" />
+          <radialGradient id="beach-lamplight">
+            <stop offset="0%" stopColor="#fcd34d" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#fcd34d" stopOpacity="0" />
           </radialGradient>
           <filter id="beach-soft" x="-20%" y="-100%" width="140%" height="300%">
             <feGaussianBlur stdDeviation="5" />
@@ -73,29 +71,27 @@ export default function NoAlerts() {
         {/* Sky */}
         <rect width="1000" height="250" fill="url(#beach-sky)" />
         {stars.map((star) => (
-          <circle key={star.id} cx={star.x} cy={star.y} r={star.r} className="fill-zinc-300" opacity="0.7" />
+          <circle key={star.id} cx={star.x} cy={star.y} r={star.r} className="fill-zinc-200" opacity={star.opacity} />
         ))}
 
-        {/* Setting sun */}
-        <ellipse cx="700" cy="250" rx="400" ry="130" fill="url(#beach-glow)" />
-        <circle cx="700" cy="238" r="28" className="fill-amber-200" />
+        {/* The International Space Station: a steady light crossing the sky */}
+        <circle r="2" className="fill-white opacity-0 motion-safe:animate-station" />
 
-        {/* Thin evening clouds */}
-        <g className="fill-orange-300" opacity="0.4" filter="url(#beach-soft)">
-          <ellipse cx="560" cy="188" rx="110" ry="5" />
-          <ellipse cx="640" cy="203" rx="80" ry="4" />
-          <ellipse cx="930" cy="205" rx="95" ry="5" />
-          <ellipse cx="230" cy="196" rx="130" ry="5" />
+        {/* Moon */}
+        <g transform="translate(740 165)">
+          <Moon x={0} y={0} />
         </g>
 
-        {/* Pelicans */}
-        {pelicans.map((pelican) => (
-          <path key={pelican.x} d="M-15 -3 C-10 -9 -4 -6 0 0 C4 -6 10 -9 15 -3" transform={`translate(${pelican.x} ${pelican.y}) scale(${pelican.scale})`} fill="none" strokeWidth="2.5" strokeLinecap="round" className="stroke-zinc-950" />
-        ))}
+        {/* Thin clouds */}
+        <g className="fill-slate-400" opacity="0.16" filter="url(#beach-soft)">
+          <ellipse cx="620" cy="196" rx="110" ry="5" />
+          <ellipse cx="920" cy="212" rx="95" ry="5" />
+          <ellipse cx="230" cy="186" rx="130" ry="5" />
+        </g>
 
         {/* Gulf */}
         <rect y="250" width="1000" height="100" fill="url(#beach-water)" />
-        {sunGlints.map((glint) => (
+        {moonGlints.map((glint) => (
           <line
             key={glint.id}
             x1={glint.x - glint.width / 2}
@@ -104,7 +100,7 @@ export default function NoAlerts() {
             y2={glint.y}
             strokeWidth="2.5"
             strokeLinecap="round"
-            className="stroke-amber-200 motion-safe:animate-pulse"
+            className="stroke-zinc-200 motion-safe:animate-pulse"
             opacity={glint.opacity}
             style={{ animationDuration: "4s", animationDelay: `${glint.id * 0.4}s` }}
           />
@@ -121,9 +117,18 @@ export default function NoAlerts() {
           <path d="M428 201 L475 182 L522 201 Z" />
         </g>
 
+        {/* Pier lights and their reflections */}
+        {pierLamps.map((x) => (
+          <g key={x}>
+            <path d={`M${x} 226 L${x} 194`} strokeWidth="2" className="stroke-zinc-950" />
+            <circle cx={x} cy="193" r="24" fill="url(#beach-lamplight)" />
+            <circle cx={x} cy="193" r="3" className="fill-amber-200" />
+          </g>
+        ))}
+
         {/* Surf and sand */}
-        <path d={wetSand} className="fill-zinc-300" opacity="0.55" transform="translate(0 -5)" />
-        <path d={wetSand} fill="#4d4a50" />
+        <path d={wetSand} className="fill-slate-300" opacity="0.35" transform="translate(0 -5)" />
+        <path d={wetSand} fill="#2a2e38" />
         <path d={drySand} fill="url(#beach-sand)" />
 
         {/* Dune with sea oats */}

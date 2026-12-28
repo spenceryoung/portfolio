@@ -3,6 +3,8 @@
 @theme {
 	--animate-smoke: smoke 6s ease-out infinite;
 	--animate-shooting-star: shooting-star 9s ease-out infinite;
+  --animate-station: station 50s linear infinite;
+  
 	@keyframes smoke {
 		0% {
 			transform: translate(0, 0) scale(0.6);
@@ -34,6 +36,13 @@
 			opacity: 0;
 		}
 	}
+
+  @keyframes station {
+    0% { transform: translate(-20px, 170px); opacity: 0; }
+    8% { opacity: 1; }
+    52% { opacity: 1; }
+    60%, 100% { transform: translate(1020px, 30px); opacity: 0; }
+  }
 }
 
 @layer base {
