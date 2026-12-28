@@ -54,25 +54,5 @@ export async function getWeatherAlerts(signal?: AbortSignal): Promise<WeatherAle
   }
 
   const data: AlertsResponse = await response.json();
-  const realAlerts = data.features.map((feature) => feature.properties);
-
-// TEMPORARY: remove before pushing
-const testAlerts = [
-  { event: "TEST Severe Thunderstorm Warning", severity: "Severe", urgency: "Immediate", parameters: { thunderstormDamageThreat: ["CONSIDERABLE"], tornadoDetection: ["POSSIBLE"] } },
-  { event: "TEST Tornado Watch", severity: "Extreme", urgency: "Future", parameters: {} },
-  { event: "TEST Severe Thunderstorm Warning", severity: "Severe", urgency: "Immediate", parameters: { thunderstormDamageThreat: ["DESTRUCTIVE"] } },
-  { event: "TEST Tornado Warning", severity: "Extreme", urgency: "Immediate", parameters: { tornadoDetection: ["RADAR INDICATED"] } },
-  { event: "TEST Flash Flood Warning", severity: "Severe", urgency: "Immediate", parameters: { flashFloodDamageThreat: ["CATASTROPHIC"], flashFloodDetection: ["OBSERVED"] } }
-].map((test, i) => ({
-  ...test,
-  id: `test-${i}`,
-  areaDesc: "Elmore, AL",
-  senderName: "TEST",
-  description: "This is a test alert.",
-  instruction: null,
-  expires: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
-  ends: null
-}));
-
-return [...realAlerts, ...testAlerts].sort(compareAlerts);
+  return data.features.map((feature) => feature.properties).sort(compareAlerts);
 }
