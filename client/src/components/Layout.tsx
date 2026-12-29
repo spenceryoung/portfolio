@@ -11,7 +11,7 @@ export default function Layout() {
 		<div className="min-h-screen flex flex-col">
       <ScrollToTop />
 			<Header />
-			<main className="flex-1 w-full mx-auto max-w-7xl px-6 py-16">
+			<main className="flex-1 w-full mx-auto max-w-7xl safe-area-x py-16">
 				<ErrorBoundary key={pathname}>
           <Outlet />
         </ErrorBoundary>

@@ -57,3 +57,8 @@
 		@apply bg-zinc-900 text-zinc-100;
 	}
 }
+
+@utility safe-area-x {
+	padding-left: max(1.5rem, env(safe-area-inset-left));
+	padding-right: max(1.5rem, env(safe-area-inset-right));
+}
