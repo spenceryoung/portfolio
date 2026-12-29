@@ -133,14 +133,19 @@ export default function NoAlerts() {
 
         {/* Dune with sea oats */}
         <path d={dune} fill="url(#beach-dune)" />
-        {seaOats.map((stalk) => (
+        {seaOats.map((stalk, i) => (
           <g key={stalk.x} transform={`translate(${stalk.x} ${stalk.y})`} fill="none" strokeLinecap="round" className="stroke-zinc-950">
-            {/* Grass at the base */}
-            <path d="M0 6 C-4 -10 -10 -20 -20 -26 M0 6 C2 -12 8 -24 18 -32 M0 6 C-1 -14 -4 -26 -8 -36" strokeWidth="1.8" />
-            {/* Stalk and drooping seed head */}
-            <path d={`M0 6 C0 ${-stalk.height * 0.5} ${stalk.lean * 0.2} ${-stalk.height * 0.85} ${stalk.lean * 0.5} ${-stalk.height}`} strokeWidth="1.8" />
-            <path d={`M${stalk.lean * 0.5} ${-stalk.height} q ${stalk.lean * 0.3} -10 ${stalk.lean * 0.7} 6`} strokeWidth="6" strokeDasharray="1 5" />
-            <path d={`M${stalk.lean * 0.5} ${-stalk.height} q ${stalk.lean * 0.3} -10 ${stalk.lean * 0.7} 6`} strokeWidth="2" />
+            <g
+              className="motion-safe:animate-sea-oat-sway"
+              style={{ transformBox: "fill-box", transformOrigin: "center bottom", animationDelay: `${i * 0.35}s` }}
+            >
+              {/* Grass at the base */}
+              <path d="M0 6 C-4 -10 -10 -20 -20 -26 M0 6 C2 -12 8 -24 18 -32 M0 6 C-1 -14 -4 -26 -8 -36" strokeWidth="1.8" />
+              {/* Stalk and drooping seed head */}
+              <path d={`M0 6 C0 ${-stalk.height * 0.5} ${stalk.lean * 0.2} ${-stalk.height * 0.85} ${stalk.lean * 0.5} ${-stalk.height}`} strokeWidth="1.8" />
+              <path d={`M${stalk.lean * 0.5} ${-stalk.height} q ${stalk.lean * 0.3} -10 ${stalk.lean * 0.7} 6`} strokeWidth="6" strokeDasharray="1 5" />
+              <path d={`M${stalk.lean * 0.5} ${-stalk.height} q ${stalk.lean * 0.3} -10 ${stalk.lean * 0.7} 6`} strokeWidth="2" />
+            </g>
           </g>
         ))}
       </svg>

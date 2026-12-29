@@ -4,6 +4,7 @@
 	--animate-smoke: smoke 6s ease-out infinite;
 	--animate-shooting-star: shooting-star 9s ease-out infinite;
   --animate-station: station 50s linear infinite;
+	--animate-sea-oat-sway: sea-oat-sway 4s ease-in-out infinite;
   
 	@keyframes smoke {
 		0% {
@@ -42,6 +43,12 @@
     8% { opacity: 1; }
     52% { opacity: 1; }
     60%, 100% { transform: translate(1020px, 30px); opacity: 0; }
+  }
+
+  @keyframes sea-oat-sway {
+    0%, 100% { transform: rotate(0deg); }
+    30% { transform: rotate(2deg); }
+    70% { transform: rotate(-2deg); }
   }
 }
 
