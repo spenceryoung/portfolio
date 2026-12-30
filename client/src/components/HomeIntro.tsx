@@ -96,9 +96,9 @@ export default function HomeIntro() {
         <path d={frontMountains} fill="url(#home-front-mountains)" />
 
         {/* Cabin */}
-        <rect x="655" y="498" width="7" height="14" className="fill-zinc-950" />
         <rect x="620" y="525" width="50" height="27" className="fill-zinc-900" />
         <polygon points="612,527 645,502 678,527" className="fill-zinc-950" />
+        <polygon points="655,498 662,498 662,514.9 655,509.6" className="fill-zinc-950" />
         <rect x="650" y="535" width="11" height="17" className="fill-zinc-950" />
         <circle cx="634.5" cy="538" r="16" className="fill-amber-300" opacity="0.35" filter="url(#home-blur)" />
         <rect x="628" y="533" width="13" height="10" className="fill-amber-300" />
@@ -153,7 +153,7 @@ export default function HomeIntro() {
 
         {/* Dock */}
         <g strokeWidth="6" strokeLinecap="round" className="stroke-zinc-950">
-          <path d="M212 690 L212 722 M160 730 L160 768 M240 738 L240 776" />
+          <path d="M240 738 L240 776" />
         </g>
         <path d="M60 800 L210 696 L268 696 L200 800 Z" fill="url(#home-dock)" />
         {dockGaps.map((gap) => (

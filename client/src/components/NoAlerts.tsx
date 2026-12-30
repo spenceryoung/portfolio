@@ -18,9 +18,20 @@ const moonGlints = Array.from({ length: 9 }, (_, i) => ({
   opacity: 0.75 - i * 0.055,
 }));
 
-const pilings = Array.from({ length: 13 }, (_, i) => 20 + i * 40);
+const dockEnd = 480;
+const pilingStrokeWidth = 3.5;
+const pilingSpacing = 40;
+const pilingCount = 12;
+const pilings = Array.from(
+  { length: pilingCount },
+  (_, i) => dockEnd - pilingStrokeWidth / 2 - (pilingCount - 1) * pilingSpacing + i * pilingSpacing,
+);
+const pavilionShift = pilings[pilings.length - 1] - 510;
+const pavilionLeftPost = pilings[pilings.length - 3];
+const pavilionLeftPostLocal = pavilionLeftPost - pavilionShift;
+const pavilionPeak = (pavilionLeftPostLocal + 510) / 2;
 
-const pierLamps = [60, 180, 300, 420];
+const pierLamps = [60, 180, 300];
 
 // x and y are where each stalk meets the dune, and lean is how far the top bends over
 const seaOats = [
@@ -108,13 +119,15 @@ export default function NoAlerts() {
 
         {/* Fishing pier */}
         <g className="fill-zinc-950 stroke-zinc-950">
-          <rect x="0" y="226" width="520" height="5" />
-          <path d="M0 216 L520 216" strokeWidth="1.5" />
+          <rect x="0" y="226" width={dockEnd} height="5" />
+          <path d={`M0 216 L${dockEnd} 216`} strokeWidth="1.5" />
           {pilings.map((x) => (
-            <path key={x} d={`M${x} 214 L${x} 296`} strokeWidth="3.5" />
+            <path key={x} d={`M${x} 214 L${x} 296`} strokeWidth={pilingStrokeWidth} />
           ))}
-          <path d="M440 226 L440 200 M510 226 L510 200" strokeWidth="3" />
-          <path d="M428 201 L475 182 L522 201 Z" />
+          <g transform={`translate(${pavilionShift} 0)`}>
+            <path d={`M${pavilionLeftPostLocal} 226 L${pavilionLeftPostLocal} 200 M510 226 L510 200`} strokeWidth={pilingStrokeWidth} />
+            <path d={`M${pavilionLeftPostLocal - 12} 201 L${pavilionPeak} 182 L522 201 Z`} />
+          </g>
         </g>
 
         {/* Pier lights and their reflections */}
