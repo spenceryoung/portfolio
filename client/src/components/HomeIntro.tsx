@@ -166,7 +166,7 @@ export default function HomeIntro() {
         <path d="M266 674 L266 722" strokeWidth="5" strokeLinecap="round" className="stroke-zinc-950" />
         <rect x="261" y="658" width="10" height="13" rx="2" className="fill-amber-300" />
         <path d="M260 657 h12 M260 672 h12 M262 656 C262 648 270 648 270 656" fill="none" strokeWidth="2" strokeLinecap="round" className="stroke-zinc-950" />
-      </svg>
+      ~</svg>
 
       {/* Shooting star */}
       <div className="absolute left-[15%] top-[12%] rotate-25" aria-hidden="true">

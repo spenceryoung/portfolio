@@ -7,7 +7,7 @@ type ProjectCardProps = {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
 	return (
-		<article className="flex flex-col rounded-2xl border border-transparent bg-zinc-950 p-6 transition-colors hover:border-zinc-700">
+		<article className="flex flex-col rounded-2xl border border-transparent bg-zinc-950 p-6 transition-colors">
 			<h2 className="text-xl font-semibold">{project.title}</h2>
       <p className="mt-1 font-mono text-xs text-zinc-500">{project.role}</p>
 			<p className="mt-3 flex-1 text-zinc-400">{project.summary}</p>
